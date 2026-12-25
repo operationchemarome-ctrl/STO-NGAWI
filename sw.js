@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sto-ngawi-v3.0.0';
+const CACHE_NAME = 'sto-ngawi-v3.1.1';
 const CORE_ASSETS = [
   '/',
   '/index.html',

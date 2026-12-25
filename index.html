@@ -272,7 +272,7 @@
       background: #F8FAFC; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center;
     }
     .photo-slot.filled { border-style: solid; border-color: #16A34A; background: #F0FDF4; }
-    .photo-slot img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; }
+    .photo-slot img { width: 100%; max-height: 320px; object-fit: contain; background: #0F172A; border-radius: 10px; display: block; }
 
     /* Bottom Nav (5-slot with elevated 1-hand center Baca Label FAB!) */
     .bottom-nav {
@@ -659,28 +659,30 @@
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, w, h);
 
-            // Top badge watermark
-            ctx.fillStyle = 'rgba(15, 92, 77, 0.88)';
-            const topH = Math.max(28, Math.round(h * 0.055));
+            // Top badge watermark (selalu penuh di sisi atas)
+            ctx.fillStyle = 'rgba(15, 92, 77, 0.90)';
+            const topH = Math.max(32, Math.round(h * 0.058));
             ctx.fillRect(0, 0, w, topH);
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = `bold ${Math.max(12, Math.round(topH * 0.52))}px sans-serif`;
+            ctx.font = `bold ${Math.max(12, Math.round(topH * 0.48))}px sans-serif`;
             ctx.textBaseline = 'middle';
-            ctx.fillText(`STO NGW · ${meta.ticket || '-'} · ${meta.label || 'BUKTI FISIK'}`, 10, topH / 2);
+            ctx.fillText(`STO NGW · ${meta.ticket || '-'} · ${meta.label || 'BUKTI FISIK'}`, 10, topH / 2, w - 20);
 
-            // Bottom strip watermark
-            const botH = Math.max(54, Math.round(h * 0.11));
-            ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+            // Bottom strip watermark (3 baris rapi — timestamp TIDAK PERNAH terpotong!)
+            const botH = Math.max(76, Math.round(h * 0.14));
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.86)';
             ctx.fillRect(0, h - botH, w, botH);
+            const fSz = Math.max(12, Math.round(botH * 0.21));
+            const maxW = w - 20;
             ctx.fillStyle = '#FFFFFF';
-            const fSz = Math.max(11, Math.round(botH * 0.24));
             ctx.font = `bold ${fSz}px sans-serif`;
-            const line1 = `${meta.itemName || '-'}  |  ${meta.qtyText || '-'}`;
-            const line2 = `Petugas: ${meta.actor || '-'}  ·  ${meta.time || nowWib()}`;
-            ctx.fillText(line1.slice(0, 58), 10, h - botH * 0.64);
+            ctx.fillText(`${meta.itemName || '-'}  |  ${meta.qtyText || '-'}`, 10, h - botH * 0.78, maxW);
             ctx.fillStyle = '#FCD34D';
-            ctx.font = `${Math.max(10, Math.round(fSz * 0.92))}px sans-serif`;
-            ctx.fillText(line2.slice(0, 68), 10, h - botH * 0.28);
+            ctx.font = `bold ${Math.max(11, Math.round(fSz * 0.96))}px sans-serif`;
+            ctx.fillText(`Waktu: ${meta.time || nowWib()}`, 10, h - botH * 0.47, maxW);
+            ctx.fillStyle = '#E2E8F0';
+            ctx.font = `${Math.max(10, Math.round(fSz * 0.86))}px sans-serif`;
+            ctx.fillText(`Petugas: ${meta.actor || '-'}`, 10, h - botH * 0.19, maxW);
 
             let q = 0.72;
             let dataUrl = canvas.toDataURL('image/jpeg', q);
