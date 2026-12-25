@@ -1,0 +1,16 @@
+{
+  "name": "STO RC Ngawi · Chemarome 2026",
+  "short_name": "STO Ngawi",
+  "description": "Aplikasi Stock Opname RC Ngawi — Ringan, Offline-Ready, Ramah Helper",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F5C4D",
+  "theme_color": "#0F5C4D",
+  "lang": "id",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

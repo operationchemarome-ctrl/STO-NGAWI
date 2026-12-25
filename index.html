@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F5C4D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>STO RC Ngawi · Chemarome 2026</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --primary: #0F5C4D;
+      --primary-dark: #0A4036;
+      --primary-soft: #E6F4F1;
+      --accent: #D97706;
+      --accent-soft: #FEF3C7;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --info: #1D4ED8;
+      --info-soft: #DBEAFE;
+      --ok: #15803D;
+      --ok-soft: #DCFCE7;
+      --bg: #F3F6F5;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, .06);
+      --shadow-lg: 0 -8px 32px rgba(15, 23, 42, .18);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+      --safe-t: env(safe-area-inset-top, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--ink);
+      font-size: 15px; line-height: 1.4;
+      overscroll-behavior-y: contain;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .01em; }
+    .hidden { display: none !important; }
+
+    /* Shell */
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: calc(78px + var(--safe-b));
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(135deg, var(--primary) 0%, #147863 100%);
+      color: #fff;
+      padding: calc(10px + var(--safe-t)) 14px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 2px 12px rgba(15, 92, 77, .22);
+    }
+    .brand-title { display: flex; flex-direction: column; gap: 1px; }
+    .brand-title strong { font-size: 16px; letter-spacing: .01em; display: flex; align-items: center; gap: 7px; }
+    .ngw-pill {
+      background: #F59E0B; color: #0F172A; font-size: 10px; font-weight: 800;
+      padding: 2px 7px; border-radius: 999px; letter-spacing: .04em;
+    }
+    .brand-sub { font-size: 11.5px; opacity: .9; display: flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 99px; display: inline-block; background: #4ADE80; }
+    .dot.offline { background: #F87171; }
+    .dot.sim { background: #FBBF24; }
+    .top-actions { display: flex; align-items: center; gap: 7px; }
+    .icon-btn {
+      background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.2);
+      color: #fff; height: 38px; padding: 0 11px; border-radius: 11px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .icon-btn:active { transform: scale(.96); background: rgba(255,255,255,.25); }
+    .icon-btn.warn { background: #F59E0B; color: #0F172A; border-color: #FBBF24; }
+
+    /* Offline / sim banner */
+    .strip-banner {
+      padding: 8px 14px; font-size: 12.5px; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .strip-sim { background: #FEF3C7; color: #92400E; border-bottom: 1px solid #FDE68A; }
+    .strip-off { background: #FEE2E2; color: #991B1B; border-bottom: 1px solid #FECACA; }
+
+    /* Pages */
+    .page { padding: 12px 12px 20px; display: flex; flex-direction: column; gap: 12px; }
+
+    /* Cards */
+    .card {
+      background: var(--card); border-radius: var(--radius); padding: 14px;
+      box-shadow: var(--shadow); border: 1px solid rgba(226, 232, 240, .85);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0FAF7 100%);
+      border: 1px solid #CBE5DF;
+    }
+    .row { display: flex; align-items: center; gap: 8px; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .col { display: flex; flex-direction: column; gap: 6px; }
+    .wrap { flex-wrap: wrap; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .tiny { font-size: 11px; color: var(--muted); }
+
+    /* Progress bar */
+    .prog-track { width: 100%; height: 10px; border-radius: 99px; background: #E2E8F0; overflow: hidden; }
+    .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--primary), #10B981); transition: width .25s ease; }
+    .sticker-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--primary-soft); color: var(--primary-dark);
+      border: 1px solid #B7DDD5; border-radius: 10px;
+      padding: 6px 10px; font-weight: 800; font-size: 12.5px;
+    }
+
+    /* Search */
+    .search-box {
+      position: relative; display: flex; align-items: center;
+      background: #fff; border-radius: 14px; border: 1.5px solid #CBD5E1;
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .search-box:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 92, 77, .12); }
+    .search-box input {
+      width: 100%; border: 0; outline: 0; padding: 13px 40px 13px 40px;
+      font-size: 15px; background: transparent;
+    }
+    .search-ico { position: absolute; left: 13px; color: var(--muted); pointer-events: none; font-size: 16px; }
+    .search-clr {
+      position: absolute; right: 6px; border: 0; background: #F1F5F9; color: #475569;
+      width: 30px; height: 30px; border-radius: 99px; font-size: 14px; font-weight: 700;
+    }
+
+    /* Chips / Pills */
+    .scroll-row {
+      display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .scroll-row::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; min-height: 38px; padding: 0 13px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: #fff; color: #334155;
+      font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
+      transition: all .15s;
+    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .chip.amber { border-color: #FCD34D; background: #FFFBEB; color: #92400E; }
+    .chip.amber.active { background: #D97706; border-color: #D97706; color: #fff; }
+    .chip .cnt {
+      font-size: 11px; padding: 1px 6px; border-radius: 99px;
+      background: rgba(15, 23, 42, .08); color: inherit;
+    }
+    .chip.active .cnt { background: rgba(255,255,255,.22); }
+
+    /* Item list card */
+    .item-card {
+      background: #fff; border-radius: 15px; padding: 13px 14px;
+      border: 1.5px solid #E2E8F0; box-shadow: 0 1px 5px rgba(15,23,42,.04);
+      display: flex; flex-direction: column; gap: 7px; width: 100%; text-align: left;
+      transition: transform .1s, border-color .15s;
+    }
+    .item-card:active { transform: scale(.988); border-color: var(--primary); }
+    .item-card.done { border-color: #86EFAC; background: #F7FEF9; }
+    .item-card.outstanding { border-color: #FCD34D; background: #FFFCF2; }
+    .item-card.recount { border-color: #FCA5A5; background: #FFF7F7; }
+    .item-name { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 8px; font-size: 11.5px; font-weight: 700;
+      background: #F1F5F9; color: #334155;
+    }
+    .tag.ok { background: var(--ok-soft); color: var(--ok); }
+    .tag.warn { background: var(--accent-soft); color: #92400E; }
+    .tag.danger { background: var(--danger-soft); color: var(--danger); }
+    .tag.info { background: var(--info-soft); color: var(--info); }
+    .tag.teal { background: var(--primary-soft); color: var(--primary-dark); }
+
+    /* Buttons */
+    .btn {
+      min-height: 48px; padding: 0 16px; border-radius: 13px; border: 1.5px solid transparent;
+      font-weight: 800; font-size: 14.5px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .1s, opacity .15s, background .15s;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-block { width: 100%; }
+    .btn-sm { min-height: 38px; padding: 0 12px; font-size: 13px; border-radius: 10px; }
+    .btn-lg { min-height: 54px; font-size: 16px; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 3px 10px rgba(15,92,77,.25); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-amber { background: #F59E0B; color: #0F172A; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary-dark); border-color: #B7DDD5; }
+    .btn-ghost { background: #fff; color: #334155; border-color: #CBD5E1; }
+
+    /* Form Controls */
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12.5px; font-weight: 800; color: #334155; }
+    .input, .select, .textarea {
+      width: 100%; min-height: 48px; padding: 10px 13px;
+      border-radius: 12px; border: 1.5px solid #CBD5E1; background: #fff;
+      font-size: 15px; outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .textarea { min-height: 76px; resize: vertical; }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,92,77,.12);
+    }
+    .input-big {
+      min-height: 58px; font-size: 24px; font-weight: 800; text-align: center; letter-spacing: .02em;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+
+    /* Segmented 3-Mode Selector */
+    .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .mode-btn {
+      border: 2px solid #E2E8F0; background: #F8FAFC; border-radius: 13px;
+      padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      text-align: center; min-height: 76px; justify-content: center;
+      transition: all .15s;
+    }
+    .mode-btn .m-ico { font-size: 21px; line-height: 1; }
+    .mode-btn .m-lbl { font-size: 12px; font-weight: 800; line-height: 1.15; color: #334155; }
+    .mode-btn .m-sub { font-size: 10px; color: var(--muted); line-height: 1.15; }
+    .mode-btn.active {
+      border-color: var(--primary); background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(15,92,77,.12);
+    }
+    .mode-btn.active .m-lbl { color: var(--primary-dark); }
+
+    /* Tare grid */
+    .tare-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .tare-btn {
+      min-height: 50px; padding: 8px 10px; border-radius: 11px;
+      border: 1.5px solid #CBD5E1; background: #fff; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .tare-btn .tb-name { font-size: 13px; font-weight: 800; color: var(--ink); }
+    .tare-btn .tb-g { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+    .tare-btn.active { border-color: var(--primary); background: var(--primary-soft); }
+    .tare-btn.active .tb-g { color: var(--primary-dark); }
+
+    /* Live Result Box */
+    .result-box {
+      background: linear-gradient(135deg, #0F5C4D 0%, #147863 100%);
+      color: #fff; border-radius: 15px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .result-box .rb-lbl { font-size: 12px; opacity: .9; font-weight: 600; }
+    .result-box .rb-val { font-size: 30px; font-weight: 900; letter-spacing: -.01em; line-height: 1.1; }
+    .result-box .rb-math { font-size: 12px; opacity: .88; }
+    .result-box.err { background: linear-gradient(135deg, #DC2626, #B91C1C); }
+
+    /* Stepper */
+    .stepper { display: grid; grid-template-columns: 56px 1fr 56px; gap: 8px; align-items: center; }
+    .stepper button {
+      height: 54px; border-radius: 13px; border: 1.5px solid #CBD5E1;
+      background: #fff; font-size: 24px; font-weight: 900; color: var(--primary);
+    }
+
+    /* Photo box */
+    .photo-slot {
+      border: 2px dashed #94A3B8; border-radius: 13px; padding: 12px;
+      background: #F8FAFC; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center;
+    }
+    .photo-slot.filled { border-style: solid; border-color: #16A34A; background: #F0FDF4; }
+    .photo-slot img { width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; }
+
+    /* Bottom Nav (5-slot with elevated 1-hand center Baca Label FAB!) */
+    .bottom-nav {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; z-index: 45;
+      width: 100%; max-width: 520px;
+      background: rgba(255,255,255,.98); backdrop-filter: blur(10px);
+      border-top: 1px solid #E2E8F0;
+      padding: 4px 4px calc(6px + var(--safe-b));
+      display: grid; grid-template-columns: 1fr 1fr 90px 1fr 1fr; align-items: center; gap: 2px;
+      box-shadow: 0 -6px 20px rgba(15,23,42,.08);
+    }
+    .nav-btn {
+      border: 0; background: transparent; padding: 6px 2px; border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: #64748B; font-size: 10.5px; font-weight: 700; min-height: 50px; justify-content: center;
+    }
+    .nav-btn .n-ico { font-size: 20px; line-height: 1; }
+    .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+    .fab-nav-wrap {
+      border: 0; background: transparent; padding: 0; margin-top: -28px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .fab-nav-circle {
+      width: 64px; height: 64px; border-radius: 999px;
+      background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+      color: #fff; border: 4px solid #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; line-height: 1;
+      box-shadow: 0 8px 22px rgba(234, 88, 12, .42);
+      transition: transform .12s;
+    }
+    .fab-nav-wrap:active .fab-nav-circle { transform: scale(.93); }
+    .fab-nav-lbl { font-size: 10px; font-weight: 900; color: #9A3412; margin-top: 2px; white-space: nowrap; }
+    .btn-amber-grad { background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%); color: #fff; box-shadow: 0 4px 12px rgba(234,88,12,.3); }
+    .sheet-foot-stack { flex-direction: column; gap: 8px; }
+    .foot-cam-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    .match-box { background: #DCFCE7; border: 1.5px solid #4ADE80; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+
+    /* Ionic-style Bottom Sheet Modal */
+    .backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(15, 23, 42, .52); backdrop-filter: blur(2px);
+      display: flex; align-items: flex-end; justify-content: center;
+      animation: fadeIn .18s ease;
+    }
+    .sheet {
+      width: 100%; max-width: 520px; max-height: 94dvh;
+      background: #F8FAFC; border-radius: 22px 22px 0 0;
+      display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp .22s cubic-bezier(.22,.8,.36,1);
+    }
+    .sheet-handle { width: 42px; height: 5px; border-radius: 99px; background: #CBD5E1; margin: 9px auto 2px; }
+    .sheet-head {
+      background: #fff; padding: 8px 14px 12px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    }
+    .sheet-head h3 { margin: 0; font-size: 16px; font-weight: 900; line-height: 1.25; }
+    .sheet-body {
+      padding: 14px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px;
+    }
+    .sheet-foot {
+      background: #fff; padding: 11px 14px calc(11px + var(--safe-b));
+      border-top: 1px solid var(--line); display: flex; gap: 8px;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(36px); opacity: .7; } to { transform: translateY(0); opacity: 1; } }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: calc(82px + var(--safe-b)); transform: translateX(-50%);
+      z-index: 120; max-width: calc(100% - 28px); width: max-content;
+      background: #0F172A; color: #fff; padding: 11px 16px; border-radius: 13px;
+      font-size: 13.5px; font-weight: 700; box-shadow: 0 8px 24px rgba(15,23,42,.3);
+      animation: slideUp .18s ease;
+    }
+    .toast.ok { background: #166534; }
+    .toast.err { background: #991B1B; }
+    .toast.warn { background: #92400E; }
+
+    /* Login screen */
+    .login-wrap {
+      max-width: 440px; margin: 0 auto; min-height: 100dvh; padding: calc(28px + var(--safe-t)) 16px 32px;
+      display: flex; flex-direction: column; gap: 16px; justify-content: center;
+    }
+    .login-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #15806B 100%);
+      color: #fff; border-radius: 22px; padding: 22px 20px;
+      box-shadow: 0 10px 28px rgba(15, 92, 77, .24);
+    }
+    .login-hero h1 { margin: 8px 0 4px; font-size: 24px; font-weight: 900; letter-spacing: -.01em; }
+    .login-hero p { margin: 0; opacity: .92; font-size: 13.5px; }
+
+    /* QR camera */
+    .qr-box {
+      background: #0F172A; border-radius: 16px; overflow: hidden; position: relative;
+      min-height: 220px; display: flex; align-items: center; justify-content: center;
+    }
+    .qr-box video { width: 100%; height: 260px; object-fit: cover; display: block; }
+    .qr-frame {
+      position: absolute; width: 170px; height: 170px; border: 3px solid #F59E0B;
+      border-radius: 16px; box-shadow: 0 0 0 999px rgba(15,23,42,.38); pointer-events: none;
+    }
+
+    /* Alert box */
+    .alert {
+      border-radius: 12px; padding: 11px 13px; font-size: 13px; line-height: 1.4;
+      display: flex; gap: 8px; align-items: flex-start;
+    }
+    .alert.warn { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .alert.danger { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+    .alert.info { background: #DBEAFE; color: #1E40AF; border: 1px solid #93C5FD; }
+    .alert.ok { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+
+    /* KPI grid */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .kpi {
+      background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .kpi .k-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .kpi .k-val { font-size: 20px; font-weight: 900; color: var(--ink); }
+    .kpi .k-sub { font-size: 11px; color: var(--muted); }
+    .kv { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed #E2E8F0; font-size: 13.5px; }
+    .kv:last-child { border-bottom: 0; }
+    .kv .k { color: var(--muted); }
+    .kv .v { font-weight: 800; text-align: right; }
+
+    /* Empty state */
+    .empty { text-align: center; padding: 30px 18px; color: var(--muted); font-size: 14px; }
+    .empty .e-ico { font-size: 34px; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
+  <input type="file" accept="image/*" capture="environment" id="globalLabelInp" class="hidden" />
+
+  <!-- Local Zero-CDN Libraries (MIT / Apache-2.0) -->
+  <script src="./lib/fuse.basic.global.js"></script>
+  <script src="./lib/qr-scanner.umd.min.js"></script>
+  <script>
+    if (window.QrScanner) {
+      window.QrScanner.WORKER_PATH = './lib/qr-scanner-worker.min.js';
+    }
+  </script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    /* =========================================================================
+       KONFIGURASI RC NGAWI v3.0
+       Tempel URL Web App GAS Ngawi pada GAS_URL setelah deploy Code.gs.
+       Selama GAS_URL masih kosong (''), app otomatis berjalan dalam Mode Simulasi
+       memakai data real RC Ngawi 22-12-2026 (demo-data.js) agar bisa langsung diuji!
+       ========================================================================= */
+    const CONFIG = {
+      APP_TITLE: 'STO RC Ngawi',
+      LOKASI_DEFAULT: 'RC Ngawi',
+      STICKER_PREFIX: 'NGW-STO-DEC-2026',
+      VERCEL_URL: 'https://sto-ngawi.vercel.app/',
+      GAS_URL: 'https://script.google.com/macros/s/AKfycbx1ABZprwpaAgr4BY-HNskcRT8Bu3eUo-BYtVWVIvyK_utsr-PE3PbaaXWhdiPi8CTysg/exec',
+      GRAM_GUARD_KG: 30,
+      DEFAULT_BOTTLE_KG: 0.100, // 100 ml = 0,100 kg netto oil
+      NO_ORDER_REASONS: [
+        'Stok Gabungan (Multi-Order)',
+        'Stok Umum / Bebas',
+        'Tanpa Label / Label Rusak'
+      ],
+      STORAGE_KEYS: {
+        SESSION: 'sto_ngw_session_v3',
+        QUEUE: 'sto_ngw_queue_v3',
+        DRAFT: 'sto_ngw_draft_v3',
+        SIM_DB: 'sto_ngw_simdb_v3',
+        SEQ_PREFIX: 'sto_ngw_seq_v3_'
+      }
+    };
+
+    const ROOT_CAUSES = [
+      'Under Production / In-Transit',
+      'Timing Potong Repack',
+      'Belum Input OCCS / Retur Belum Lapor',
+      'Salah Saldo Awal / Salah Alokasi Batch',
+      'Susut Timbang / Rusak / Bocor',
+      'Indikasi Kehilangan / Anomali Kontrol'
+    ];
+    const CORRECTION_TYPES = [
+      'Tidak Ada Koreksi',
+      'Koreksi OCCS Saja',
+      'Adjustment Spherus (1 Ficha)',
+      'Koreksi OCCS + Spherus',
+      'Eskalasi Compliance/HR'
+    ];
+
+    const isGasIframe = (typeof google !== 'undefined' && google && google.script && google.script.run);
+    const params = new URLSearchParams(window.location.search);
+    const forceDemo = params.get('demo') === '1';
+    const initialQr = window.__INITIAL_QR__ || params.get('qr') || '';
+    const isSimMode = (!isGasIframe && (!CONFIG.GAS_URL || forceDemo));
+
+    /* State Global */
+    const state = {
+      booting: true,
+      online: navigator.onLine,
+      simMode: isSimMode,
+      session: null,
+      tab: 'home', // home | findings | qr | account | rekon
+      loginUsers: [],
+      loginLoc: CONFIG.LOKASI_DEFAULT,
+      loginName: '',
+      loginPin: '',
+      items: [],
+      tares: [],
+      findings: [],
+      freeze: [],
+      queue: [],
+      auditLog: [],
+      // filters
+      catTab: 'OIL',
+      statusFilter: 'ALL',
+      showOutstanding: false,
+      search: '',
+      rekonFilter: 'ALL',
+      fuse: null,
+      // qr scanner
+      qrInput: initialQr ? String(initialQr).trim().toUpperCase() : '',
+      qrResult: null,
+      qrLoading: false,
+      qrCamActive: false,
+      qrScannerObj: null,
+      // storage health
+      storageInfo: null,
+      syncing: false,
+      serverTime: ''
+    };
+
+    /* =========================================================================
+       UTILITAS FORMAT & KEAMANAN
+       ========================================================================= */
+    function esc(v) {
+      return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function parseNum(raw) {
+      if (raw == null || raw === '') return NaN;
+      let s = String(raw).trim().replace(/\s+/g, '');
+      if (s.includes(',') && s.includes('.')) {
+        if (s.lastIndexOf(',') > s.lastIndexOf('.')) s = s.replace(/\./g, '').replace(',', '.');
+        else s = s.replace(/,/g, '');
+      } else if (s.includes(',')) {
+        s = s.replace(',', '.');
+      }
+      const n = Number(s);
+      return Number.isFinite(n) ? n : NaN;
+    }
+    function fmtKg(n, dec) {
+      if (n == null || !Number.isFinite(Number(n))) return '-';
+      const d = dec != null ? dec : 3;
+      return Number(n).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+    }
+    function fmtQty(n, sat) {
+      if (n == null || !Number.isFinite(Number(n))) return '-';
+      if (String(sat || '').toLowerCase() === 'kg') return fmtKg(n, 3) + ' kg';
+      return Number(n).toLocaleString('id-ID', { maximumFractionDigits: 0 }) + ' ' + (sat || 'pcs');
+    }
+    function nowWib() {
+      try {
+        const d = new Date();
+        const pad = (x) => String(x).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())} WIB`;
+      } catch (e) { return new Date().toISOString(); }
+    }
+    function formatSticker(prefix, seq) {
+      return `${prefix || CONFIG.STICKER_PREFIX}-${String(Math.max(1, seq)).padStart(4, '0')}`;
+    }
+    function shortSticker(full) {
+      const m = String(full || '').match(/(\d{4})$/);
+      return m ? m[1] : String(full || '');
+    }
+    function getNextSeq() {
+      if (!state.session) return 1;
+      const start = Number(state.session.sticker_start || 1);
+      const saved = Number(localStorage.getItem(CONFIG.STORAGE_KEYS.SEQ_PREFIX + state.session.nama) || 0);
+      const serverLast = Number(state.session.last_ticket_seq || 0);
+      return Math.max(start, saved + 1, serverLast + 1);
+    }
+    function bumpSeq(seq) {
+      if (!state.session) return;
+      const key = CONFIG.STORAGE_KEYS.SEQ_PREFIX + state.session.nama;
+      const cur = Number(localStorage.getItem(key) || 0);
+      if (seq > cur) localStorage.setItem(key, String(seq));
+      state.session.last_ticket_seq = Math.max(Number(state.session.last_ticket_seq || 0), seq);
+      saveSession();
+    }
+    function uid(prefix) {
+      return (prefix || 'TX') + '-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+    }
+    function roleLabel(role) {
+      return ({
+        PENGHITUNG: 'Penghitung',
+        PEMERIKSA: 'Pemeriksa',
+        PENANGGUNG_JAWAB: 'PJ / Deputy Ops',
+        AUDITOR: 'Auditor'
+      })[role] || role;
+    }
+    function modeLabel(m) {
+      return ({
+        TIMBANG_LANGSUNG: 'Timbang 1 Wadah',
+        MULTI_BOTOL_TARE: 'Banyak Botol',
+        KARTON_SEGEL: '1 Karton Utuh',
+        QTY_SATUAN: 'Hitung Pcs/Roll'
+      })[m] || m || '-';
+    }
+    function toast(msg, kind, ms) {
+      const root = document.getElementById('toastRoot');
+      const el = document.createElement('div');
+      el.className = 'toast ' + (kind || '');
+      el.textContent = msg;
+      root.innerHTML = '';
+      root.appendChild(el);
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { if (el.parentNode) el.remove(); }, ms || 2800);
+    }
+    function saveSession() {
+      try {
+        if (state.session) localStorage.setItem(CONFIG.STORAGE_KEYS.SESSION, JSON.stringify(state.session));
+        else localStorage.removeItem(CONFIG.STORAGE_KEYS.SESSION);
+      } catch (e) {}
+    }
+    function loadQueue() {
+      try { state.queue = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEYS.QUEUE) || '[]') || []; }
+      catch (e) { state.queue = []; }
+    }
+    function saveDraft(draft) {
+      try {
+        if (draft) localStorage.setItem(CONFIG.STORAGE_KEYS.DRAFT, JSON.stringify(draft));
+        else localStorage.removeItem(CONFIG.STORAGE_KEYS.DRAFT);
+      } catch (e) {}
+    }
+    function loadDraft() {
+      try { return JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEYS.DRAFT) || 'null'); }
+      catch (e) { return null; }
+    }
+    function saveQueue() {
+      try { localStorage.setItem(CONFIG.STORAGE_KEYS.QUEUE, JSON.stringify(state.queue)); } catch (e) {}
+    }
+    function normalizeTicketFromScan(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      try {
+        if (/^https?:\/\//i.test(s)) {
+          const u = new URL(s);
+          const q = u.searchParams.get('qr');
+          if (q) return q.trim().toUpperCase();
+        }
+      } catch (e) {}
+      if (/^\d{1,4}$/.test(s)) return formatSticker(CONFIG.STICKER_PREFIX, parseInt(s, 10));
+      return s.toUpperCase();
+    }
+
+    /* =========================================================================
+       KOMPRESI FOTO + WATERMARK OTOMATIS (50-80 KB JPEG)
+       ========================================================================= */
+    function processPhotoFile(file, meta) {
+      return new Promise((resolve, reject) => {
+        if (!file) return reject(new Error('File foto kosong.'));
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Gagal membaca foto.'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Format foto tidak didukung.'));
+          img.onload = () => {
+            const maxDim = 960;
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+              else { w = Math.round(w * maxDim / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+
+            // Top badge watermark
+            ctx.fillStyle = 'rgba(15, 92, 77, 0.88)';
+            const topH = Math.max(28, Math.round(h * 0.055));
+            ctx.fillRect(0, 0, w, topH);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = `bold ${Math.max(12, Math.round(topH * 0.52))}px sans-serif`;
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`STO NGW · ${meta.ticket || '-'} · ${meta.label || 'BUKTI FISIK'}`, 10, topH / 2);
+
+            // Bottom strip watermark
+            const botH = Math.max(54, Math.round(h * 0.11));
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+            ctx.fillRect(0, h - botH, w, botH);
+            ctx.fillStyle = '#FFFFFF';
+            const fSz = Math.max(11, Math.round(botH * 0.24));
+            ctx.font = `bold ${fSz}px sans-serif`;
+            const line1 = `${meta.itemName || '-'}  |  ${meta.qtyText || '-'}`;
+            const line2 = `Petugas: ${meta.actor || '-'}  ·  ${meta.time || nowWib()}`;
+            ctx.fillText(line1.slice(0, 58), 10, h - botH * 0.64);
+            ctx.fillStyle = '#FCD34D';
+            ctx.font = `${Math.max(10, Math.round(fSz * 0.92))}px sans-serif`;
+            ctx.fillText(line2.slice(0, 68), 10, h - botH * 0.28);
+
+            let q = 0.72;
+            let dataUrl = canvas.toDataURL('image/jpeg', q);
+            while (dataUrl.length > 130000 && q > 0.35) {
+              q -= 0.1;
+              dataUrl = canvas.toDataURL('image/jpeg', q);
+            }
+            const kb = Math.round((dataUrl.length * 0.75) / 1024);
+            resolve({ dataUrl, kb });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* =========================================================================
+       MODE SIMULASI LOKAL (Data Real RC Ngawi 22 Des 2026)
+       ========================================================================= */
+    function loadScriptDynamic(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src; s.onload = resolve; s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+    function getSimDb() {
+      try {
+        const raw = localStorage.getItem(CONFIG.STORAGE_KEYS.SIM_DB);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { entries: [], findings: [], freeze: [], adjustments: {}, audit: [] };
+    }
+    function saveSimDb(db) {
+      try { localStorage.setItem(CONFIG.STORAGE_KEYS.SIM_DB, JSON.stringify(db)); } catch (e) {}
+    }
+
+    async function callApi(fn, args) {
+      args = args || [];
+      if (state.simMode) return simApi(fn, args);
+      if (isGasIframe) {
+        return new Promise((resolve, reject) => {
+          const runner = google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler((err) => reject(new Error(err && err.message ? err.message : String(err))));
+          runner[fn].apply(runner, args);
+        });
+      }
+      const res = await fetch(CONFIG.GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ fn, args })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+
+    async function simApi(fn, args) {
+      if (!window.STO_NGAWI_DEMO) {
+        try { await loadScriptDynamic('./demo-data.js'); } catch (e) {}
+      }
+      const demo = window.STO_NGAWI_DEMO || { users: [], tares: [], items: [] };
+      const db = getSimDb();
+
+      if (fn === 'apiGetLoginMeta') {
+        return {
+          ok: true,
+          locations: [CONFIG.LOKASI_DEFAULT],
+          users: demo.users.map((u) => ({
+            lokasi: u.lokasi, nama: u.nama, kode_stiker: u.kode_stiker, role: u.role,
+            sticker_start: u.sticker_start, sticker_end: u.sticker_end
+          }))
+        };
+      }
+      if (fn === 'apiLogin') {
+        const [lok, nama, pin] = args;
+        const u = demo.users.find((x) => x.nama === nama && (x.role === 'PENANGGUNG_JAWAB' || x.role === 'AUDITOR' || x.lokasi === lok));
+        if (!u) return { ok: false, error: 'Nama tidak ditemukan.' };
+        if (String(pin).trim() !== String(u.pin).trim()) return { ok: false, error: 'PIN salah. Coba periksa kembali (mode simulasi: cek sheet USERS).' };
+        const usedSeqs = db.entries.concat(db.findings)
+          .map((e) => { const m = String(e.ticket_no || '').match(/(\d{4})$/); return m ? parseInt(m[1], 10) : 0; })
+          .filter((n) => n >= u.sticker_start && n <= u.sticker_end);
+        const lastSeq = usedSeqs.length ? Math.max(...usedSeqs) : (u.sticker_start - 1);
+        const ses = {
+          token: 'SIM-' + uid('T'),
+          lokasi: (u.role === 'PENANGGUNG_JAWAB' || u.role === 'AUDITOR') ? 'Semua Lokasi' : u.lokasi,
+          nama: u.nama, kode_stiker: u.kode_stiker, role: u.role,
+          sticker_prefix: CONFIG.STICKER_PREFIX,
+          sticker_start: u.sticker_start, sticker_end: u.sticker_end,
+          last_ticket_seq: lastSeq, login_at: nowWib()
+        };
+        db.audit.push({ timestamp_wib: nowWib(), actor: u.nama, role: u.role, action: 'LOGIN', detail: 'Masuk mode simulasi RC Ngawi' });
+        saveSimDb(db);
+        return { ok: true, session: ses };
+      }
+      if (fn === 'apiLogout') return { ok: true };
+      if (fn === 'apiGetDashboard') {
+        const isBlind = state.session && state.session.role === 'PENGHITUNG';
+        const byItem = {};
+        db.entries.forEach((e) => {
+          if (!byItem[e.item_id]) byItem[e.item_id] = [];
+          byItem[e.item_id].push(e);
+        });
+        const items = demo.items.map((it) => {
+          const ents = (byItem[it.item_id] || []).filter((e) => !e.is_deleted);
+          const phys = ents.length ? Math.round(ents.reduce((s, e) => s + Number(e.qty_netto || 0), 0) * 10000) / 10000 : null;
+          const out = {
+            item_id: it.item_id, lokasi: it.lokasi, kategori_tab: it.kategori_tab,
+            brand_area: it.brand_area, kode_barang: it.kode_barang, nama_barang: it.nama_barang,
+            batch_no: it.batch_no, satuan: it.satuan, active_round: it.active_round || 1,
+            recount_reason: it.recount_reason || '', status_produksi: it.status_produksi || 'PRODUCED',
+            progress_state: ents.length ? 'SUDAH_DIHITUNG' : ((it.active_round || 1) > 1 ? 'PERLU_HITUNG_ULANG' : 'BELUM_DIHITUNG'),
+            physical_total: phys, active_entry_count: ents.length,
+            entries: byItem[it.item_id] || []
+          };
+          if (!isBlind) {
+            out.sys_a_qty = it.sys_a_qty;
+            out.sys_b_qty = it.sys_b_qty;
+            out.adjustment = db.adjustments[it.item_id] || null;
+            out.recon = { total_fisik: phys };
+          }
+          return out;
+        });
+        return {
+          ok: true,
+          role: state.session ? state.session.role : 'PENGHITUNG',
+          tare_catalog: demo.tares,
+          items,
+          findings: db.findings.slice().reverse(),
+          freeze: db.freeze.slice().reverse(),
+          audit: db.audit.slice().reverse(),
+          server_time: nowWib()
+        };
+      }
+      if (fn === 'apiSyncQueue') {
+        const [, txs] = args;
+        const acked = [], errors = [];
+        (txs || []).forEach((tx) => {
+          const p = tx.payload || {};
+          if (tx.type === 'COUNT_ADD') {
+            db.entries.push({
+              entry_id: uid('ENT'), client_tx_id: tx.client_tx_id, ticket_no: p.ticket_no,
+              item_id: p.item_id, round_no: 1, berat_kotor: p.berat_kotor, berat_tara: p.berat_tara,
+              qty_netto: Number(p.qty_netto || 0), kondisi: p.kondisi || 'Baik', catatan: p.catatan || '',
+              photo_url: p.photo_base64 || '', photo_kb: p.photo_kb || null,
+              photo2_url: p.photo2_base64 || '', photo2_kb: p.photo2_kb || null,
+              no_order: p.no_order || '', customer: p.customer || '', no_order_reason: p.no_order_reason || '',
+              mode_input: p.mode_input || 'TIMBANG_LANGSUNG', jml_wadah: p.jml_wadah || 1,
+              created_by: state.session ? state.session.nama : 'Helper',
+              created_at: tx.client_at || nowWib(), is_deleted: false
+            });
+            db.audit.push({ timestamp_wib: nowWib(), actor: state.session ? state.session.nama : '-', role: state.session ? state.session.role : '-', action: 'COUNT_ADD', detail: `Stiker ${p.ticket_no} · ${p.item_id} [${p.mode_input || 'TIMBANG'}] = ${p.qty_netto}` });
+            acked.push(tx.client_tx_id);
+          } else if (tx.type === 'FINDING_ADD') {
+            db.findings.push({
+              finding_id: uid('FND'), client_tx_id: tx.client_tx_id, ticket_no: p.ticket_no,
+              lokasi: CONFIG.LOKASI_DEFAULT, brand: p.brand || 'Lainnya',
+              nama_barang: String(p.nama_barang || '').toUpperCase(), batch_no: String(p.batch_no || 'TANPA-BATCH').toUpperCase(),
+              berat_kotor: p.berat_kotor, berat_tara: p.berat_tara, qty_netto: Number(p.qty_netto || 0),
+              kondisi: p.kondisi || 'Baik', catatan: p.catatan || '',
+              photo_url: p.photo_base64 || '', photo_kb: p.photo_kb || null,
+              photo2_url: p.photo2_base64 || '', photo2_kb: p.photo2_kb || null,
+              no_order: p.no_order || '', customer: p.customer || '', no_order_reason: p.no_order_reason || '',
+              mode_input: p.mode_input || 'TIMBANG_LANGSUNG', jml_wadah: p.jml_wadah || 1,
+              status_verif: 'Menunggu Cek',
+              created_by: state.session ? state.session.nama : 'Helper',
+              created_at: tx.client_at || nowWib()
+            });
+            db.audit.push({ timestamp_wib: nowWib(), actor: state.session ? state.session.nama : '-', role: state.session ? state.session.role : '-', action: 'TEMUAN_FISIK', detail: `Stiker ${p.ticket_no} · ${p.nama_barang} = ${p.qty_netto} kg` });
+            acked.push(tx.client_tx_id);
+          } else if (tx.type === 'FREEZE_ADD') {
+            db.freeze.push({
+              move_id: uid('FRZ'), item_id: p.item_id || '-', arah: p.arah || 'MASUK',
+              qty: Number(p.qty || 0), no_dokumen: p.no_dokumen || '-', catatan: p.catatan || '',
+              created_by: state.session ? state.session.nama : '-', created_at: nowWib()
+            });
+            acked.push(tx.client_tx_id);
+          }
+        });
+        saveSimDb(db);
+        return { ok: true, acked, errors };
+      }
+      if (fn === 'apiGetTicketDetail') {
+        const code = normalizeTicketFromScan(args[0]);
+        const ent = db.entries.find((e) => String(e.ticket_no).toUpperCase() === code);
+        if (ent) {
+          const it = demo.items.find((x) => x.item_id === ent.item_id) || {};
+          return {
+            ok: true, found: true, status: ent.is_deleted ? 'BATAL' : 'AKTIF',
+            ticket_no: code, nama_barang: it.nama_barang || ent.item_id,
+            brand_area: it.brand_area || '-', batch_no: it.batch_no || '-', satuan: it.satuan || 'kg',
+            qty_netto: ent.qty_netto, berat_kotor: ent.berat_kotor, berat_tara: ent.berat_tara,
+            mode_input: ent.mode_input, jml_wadah: ent.jml_wadah,
+            helper: ent.created_by, tanggal_sto: (ent.created_at || '').slice(0, 10), jam_sto: (ent.created_at || '').slice(11),
+            no_order: ent.no_order, customer: ent.customer, no_order_reason: ent.no_order_reason,
+            catatan: ent.catatan, photo_data_url: ent.photo_url || '', photo2_data_url: ent.photo2_url || ''
+          };
+        }
+        const f = db.findings.find((x) => String(x.ticket_no).toUpperCase() === code);
+        if (f) {
+          return {
+            ok: true, found: true, status: 'TEMUAN FISIK',
+            ticket_no: code, nama_barang: f.nama_barang, brand_area: f.brand,
+            batch_no: f.batch_no, satuan: 'kg',
+            qty_netto: f.qty_netto, berat_kotor: f.berat_kotor, berat_tara: f.berat_tara,
+            mode_input: f.mode_input, jml_wadah: f.jml_wadah,
+            helper: f.created_by, tanggal_sto: (f.created_at || '').slice(0, 10), jam_sto: (f.created_at || '').slice(11),
+            no_order: f.no_order, customer: f.customer, no_order_reason: f.no_order_reason,
+            catatan: f.catatan, photo_data_url: f.photo_url || '', photo2_data_url: f.photo2_url || ''
+          };
+        }
+        return { ok: true, found: false, ticket_no: code, message: `Stiker QR ${code} belum ada data tersimpan.` };
+      }
+      if (fn === 'apiReadLabel') {
+        const sample = demo.items.find((x) => x.kategori_tab === 'OIL' && x.status_produksi === 'PRODUCED') || demo.items[0] || {};
+        return {
+          ok: true,
+          simulated: true,
+          data: {
+            brand: sample.brand_area || 'Sensa+',
+            nama_barang: sample.nama_barang || "O'CLOCK REBEL M/01886/12",
+            kode_barang: sample.kode_barang || '',
+            batch_no: sample.batch_no || 'BT-820074-19198',
+            no_order: '19198',
+            customer: 'RC NGAWI (SIMULASI)',
+            catatan: 'Mode simulasi baca label — pasang GEMINI_API_KEY saat Live',
+            qty_botol: null,
+            ukuran_ml: null,
+            confidence: 'TINGGI'
+          }
+        };
+      }
+      if (fn === 'apiSaveAdjustment') {
+        const [, p] = args;
+        db.adjustments[p.item_id] = Object.assign({}, p, { updated_by: state.session ? state.session.nama : '-', updated_at: nowWib() });
+        saveSimDb(db);
+        return { ok: true };
+      }
+      if (fn === 'apiVerifyFinding') {
+        const [, fid] = args;
+        const f = db.findings.find((x) => x.finding_id === fid);
+        if (f) { f.status_verif = 'Terverifikasi'; f.verified_by = state.session ? state.session.nama : '-'; f.verified_at = nowWib(); saveSimDb(db); }
+        return { ok: true };
+      }
+      return { ok: true };
+    }
+
+    /* =========================================================================
+       PENCARIAN FUZZY LOKAL (Fuse.js — tahan typo & tanpa strip!)
+       ========================================================================= */
+    function rebuildFuse() {
+      if (!window.Fuse) { state.fuse = null; return; }
+      state.fuse = new window.Fuse(state.items, {
+        keys: [
+          { name: 'nama_barang', weight: 0.45 },
+          { name: 'batch_no', weight: 0.35 },
+          { name: 'kode_barang', weight: 0.15 },
+          { name: 'brand_area', weight: 0.05 }
+        ],
+        threshold: 0.35,
+        ignoreLocation: true,
+        minMatchCharLength: 2
+      });
+    }
+
+    function getCategoryCounts() {
+      const counts = { OIL: 0, OIL_OUT: 0, FINISH_GOOD: 0, BOTOL_KEMASAN: 0, TOOLKIT: 0 };
+      state.items.forEach((it) => {
+        if (it.kategori_tab === 'OIL') {
+          if (it.status_produksi === 'OUTSTANDING') counts.OIL_OUT++;
+          else counts.OIL++;
+        } else if (counts[it.kategori_tab] != null) {
+          counts[it.kategori_tab]++;
+        }
+      });
+      return counts;
+    }
+
+    function getFilteredItems() {
+      let base;
+      const q = state.search.trim();
+      if (q && state.fuse) {
+        const normQ = q.replace(/-/g, '');
+        base = state.fuse.search(q).map((r) => r.item);
+        if (!base.length && normQ !== q) {
+          base = state.items.filter((it) =>
+            String(it.batch_no || '').replace(/-/g, '').toUpperCase().includes(normQ.toUpperCase()) ||
+            String(it.nama_barang || '').toUpperCase().includes(q.toUpperCase())
+          );
+        }
+      } else if (q) {
+        const uq = q.toUpperCase();
+        base = state.items.filter((it) =>
+          (it.nama_barang + ' ' + it.batch_no + ' ' + it.kode_barang + ' ' + it.brand_area).toUpperCase().includes(uq)
+        );
+      } else {
+        base = state.items;
+      }
+      return base.filter((it) => {
+        if (it.kategori_tab !== state.catTab) return false;
+        if (state.catTab === 'OIL' && !state.showOutstanding && !q && it.status_produksi === 'OUTSTANDING') return false;
+        if (state.statusFilter === 'PENDING' && it.progress_state !== 'BELUM_DIHITUNG') return false;
+        if (state.statusFilter === 'DONE' && it.progress_state !== 'SUDAH_DIHITUNG') return false;
+        if (state.statusFilter === 'RECOUNT' && it.progress_state !== 'PERLU_HITUNG_ULANG') return false;
+        return true;
+      });
+    }
+
+    /* =========================================================================
+       STORAGE HEALTH CHECK (navigator.storage.estimate)
+       ========================================================================= */
+    async function refreshStorageInfo() {
+      try {
+        if (navigator.storage && navigator.storage.estimate) {
+          const est = await navigator.storage.estimate();
+          const used = est.usage || 0;
+          const quota = est.quota || 0;
+          state.storageInfo = { used, quota, pct: quota ? Math.round((used / quota) * 100) : 0 };
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       SYNC OFFLINE QUEUE
+       ========================================================================= */
+    async function syncQueue(silent) {
+      if (state.syncing || !state.session) return;
+      if (!state.queue.length) {
+        if (!silent) toast('Semua data sudah terkirim!', 'ok');
+        return;
+      }
+      if (!state.online && !state.simMode) {
+        if (!silent) toast('Belum ada sinyal — data aman tersimpan di HP.', 'warn');
+        return;
+      }
+      state.syncing = true;
+      render();
+      try {
+        const res = await callApi('apiSyncQueue', [state.session.token, state.queue]);
+        if (res && res.auth_expired) {
+          state.session = null; saveSession();
+          toast('Sesi 12 jam sudah habis — silakan masuk lagi.', 'warn', 3500);
+          renderLogin();
+          return;
+        }
+        if (res && res.ok) {
+          const ackSet = new Set(res.acked || []);
+          state.queue = state.queue.filter((tx) => !ackSet.has(tx.client_tx_id));
+          saveQueue();
+          if (res.errors && res.errors.length) toast(res.errors[0], 'err', 4200);
+          else if (!silent) toast(`${ackSet.size} data berhasil terkirim!`, 'ok');
+          await loadDashboard();
+        } else {
+          if (!silent) toast((res && res.error) || 'Gagal kirim data.', 'err');
+        }
+      } catch (e) {
+        if (!silent) toast('Koneksi terganggu — data tetap aman di HP.', 'warn');
+      } finally {
+        state.syncing = false;
+        render();
+      }
+    }
+
+    async function loadDashboard() {
+      if (!state.session) return;
+      const res = await callApi('apiGetDashboard', [state.session.token, state.session.lokasi]);
+      if (res && res.ok) {
+        state.items = res.items || [];
+        state.tares = res.tare_catalog || [];
+        state.findings = res.findings || [];
+        state.freeze = res.freeze || [];
+        state.auditLog = res.audit || [];
+        state.serverTime = res.server_time || nowWib();
+        rebuildFuse();
+      }
+    }
+
+    /* =========================================================================
+       MODAL & POPUP HELPERS
+       ========================================================================= */
+    function closeModal() {
+      document.getElementById('modalRoot').innerHTML = '';
+    }
+    function openSheet({ title, subtitle, bodyHtml, footHtml, onMount }) {
+      const root = document.getElementById('modalRoot');
+      root.innerHTML = `
+        <div class="backdrop" id="sheetBackdrop">
+          <div class="sheet" role="dialog" aria-modal="true">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head">
+              <div>
+                <h3>${esc(title)}</h3>
+                ${subtitle ? `<div class="muted" style="margin-top:2px;">${subtitle}</div>` : ''}
+              </div>
+              <button class="btn btn-ghost btn-sm" id="sheetCloseBtn" type="button">Tutup</button>
+            </div>
+            <div class="sheet-body" id="sheetBody">${bodyHtml}</div>
+            ${footHtml ? `<div class="sheet-foot" id="sheetFoot">${footHtml}</div>` : ''}
+          </div>
+        </div>
+      `;
+      root.querySelector('#sheetCloseBtn').onclick = closeModal;
+      root.querySelector('#sheetBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'sheetBackdrop') closeModal();
+      });
+      if (onMount) onMount(root);
+    }
+
+    function openGramGuard(rawVal, onConvert, onKeep) {
+      const suggested = (rawVal / 1000);
+      const wrap = document.createElement('div');
+      wrap.innerHTML = `
+        <div class="backdrop" id="guardBack" style="z-index:110;">
+          <div class="sheet">
+            <div class="sheet-handle"></div>
+            <div class="sheet-head">
+              <div>
+                <h3 style="color:#B45309;">⚠️ Cek Angka Timbangan!</h3>
+                <div class="muted">Supaya tidak salah ketik gram vs kg</div>
+              </div>
+            </div>
+            <div class="sheet-body">
+              <div class="alert warn">
+                <span style="font-size:20px;">⚖️</span>
+                <div>Kamu menulis <strong>${esc(rawVal)} kg</strong>. Di layar timbangan, apakah itu sebenarnya <strong>${esc(rawVal)} gram</strong>?</div>
+              </div>
+              <div class="card" style="text-align:center; background:#F0FAF7; border-color:#B7DDD5;">
+                <div class="muted">Jika diubah ke kilogram (kg):</div>
+                <div style="font-size:30px; font-weight:900; color:var(--primary); margin-top:4px;">${fmtKg(suggested, 3)} kg</div>
+              </div>
+            </div>
+            <div class="sheet-foot col" style="flex-direction:column;">
+              <button type="button" class="btn btn-primary btn-lg btn-block" id="gConvert">✅ Ubah Otomatis ke ${fmtKg(suggested, 3)} kg</button>
+              <button type="button" class="btn btn-ghost btn-block" id="gKeep">Benar Drum Besar (${esc(rawVal)} kg)</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(wrap);
+      wrap.querySelector('#gConvert').onclick = () => { wrap.remove(); onConvert(suggested); };
+      wrap.querySelector('#gKeep').onclick = () => { wrap.remove(); onKeep(); };
+    }
+
+    function openInstallGuide() {
+      openSheet({
+        title: 'Pasang di Layar Utama HP',
+        subtitle: 'Supaya terbuka cepat seperti aplikasi biasa',
+        bodyHtml: `
+          <div class="card col">
+            <strong>🤖 HP Android (Chrome)</strong>
+            <div class="muted">1. Buka <strong>${esc(CONFIG.VERCEL_URL)}</strong> di Chrome.<br>2. Ketuk titik tiga <strong>⋮</strong> di kanan atas.<br>3. Pilih <strong>Tambahkan ke layar utama</strong> / <strong>Install aplikasi</strong>.<br>4. Ketuk <strong>Tambahkan</strong> — ikon <strong>STO Ngawi</strong> muncul di layar!</div>
+          </div>
+          <div class="card col">
+            <strong>🍎 iPhone (Safari)</strong>
+            <div class="muted">1. Buka link di <strong>Safari</strong>.<br>2. Ketuk ikon <strong>Bagikan (kotak + panah atas)</strong>.<br>3. Pilih <strong>Tambah ke Layar Utama</strong> → <strong>Tambah</strong>.</div>
+          </div>
+          <div class="alert info"><span>💡</span><div>Setelah dipasang, app tetap bisa dipakai mencatat meski sinyal gudang sedang turun.</div></div>
+        `
+      });
+    }
+
+    /* =========================================================================
+       PENCOCOKAN HASIL BACA LABEL AI -> MASTER ITEMS + BOTTOM SHEET 1-TANGAN
+       ========================================================================= */
+    function matchAiToItem(aiData) {
+      if (!aiData || !state.items.length) return null;
+      const bNorm = String(aiData.batch_no || '').replace(/-/g, '').trim().toUpperCase();
+      if (bNorm && bNorm.length >= 6) {
+        const exact = state.items.find((it) => String(it.batch_no || '').replace(/-/g, '').trim().toUpperCase() === bNorm);
+        if (exact) return exact;
+      }
+      if (aiData.nama_barang && state.fuse) {
+        const hits = state.fuse.search(aiData.nama_barang);
+        if (hits.length && (hits[0].score == null || hits[0].score < 0.45)) return hits[0].item;
+      }
+      return null;
+    }
+
+    function openAiResultSheet(aiData, photoObj, matchedItem, isSimulated) {
+      const conf = String((aiData && aiData.confidence) || 'SEDANG').toUpperCase();
+      const confClass = conf === 'TINGGI' ? 'ok' : (conf === 'RENDAH' ? 'danger' : 'warn');
+      openSheet({
+        title: '✨ Label Berhasil Dibaca!',
+        subtitle: isSimulated ? 'Mode Simulasi · Foto otomatis jadi Foto 1' : 'Foto otomatis disimpan sebagai Foto 1 bukti fisik',
+        bodyHtml: `
+          <div class="row-between">
+            <span class="tag ${confClass}">Akurasi ${esc(conf)}</span>
+            ${photoObj ? `<span class="tiny">Foto 1 siap (${photoObj.kb} KB)</span>` : ''}
+          </div>
+          ${matchedItem ? `
+            <div class="match-box">
+              <div style="font-size:11.5px;font-weight:800;color:#166534;">✅ COCOK DI MASTER ITEM NGAWI</div>
+              <div style="font-size:15.5px;font-weight:900;">${esc(matchedItem.nama_barang)}</div>
+              <div style="font-size:12px;color:#14532D;">Batch <strong class="mono" style="background:#fff;padding:1px 5px;border-radius:5px;">${esc(matchedItem.batch_no)}</strong> · ${esc(matchedItem.brand_area || '-')}</div>
+            </div>
+          ` : `
+            <div class="alert warn">
+              <span>🔎</span>
+              <div><strong>Tidak ada di daftar aktif Ngawi.</strong><br>${esc((aiData && aiData.nama_barang) || '-')} (${esc((aiData && aiData.batch_no) || 'Tanpa Batch')})</div>
+            </div>
+          `}
+          <div class="card" style="padding:10px 13px;">
+            <div class="kv"><span class="k">Nama di Label</span><span class="v">${esc((aiData && aiData.nama_barang) || '-')}</span></div>
+            <div class="kv"><span class="k">No. Order (otomatis)</span><span class="v">${esc((aiData && aiData.no_order) || '-')}</span></div>
+            <div class="kv"><span class="k">Customer</span><span class="v">${esc((aiData && aiData.customer) || '-')}</span></div>
+            ${aiData && aiData.qty_botol && aiData.ukuran_ml ? `<div class="kv"><span class="k">Deteksi Karton</span><span class="v">${esc(aiData.qty_botol)} btl × ${esc(aiData.ukuran_ml)} ml</span></div>` : ''}
+            ${aiData && aiData.catatan ? `<div class="kv"><span class="k">Info Label</span><span class="v">${esc(aiData.catatan)}</span></div>` : ''}
+          </div>
+          <div class="tiny" style="text-align:center;">Semua tombol aksi di bawah agar mudah dijangkau 1 tangan:</div>
+        `,
+        footHtml: `
+          <div class="col" style="width:100%;">
+            ${matchedItem ? `<button type="button" class="btn btn-primary btn-lg btn-block" id="aiGoMatched">✅ Lanjut Timbang Item Ini</button>` : ''}
+            <div class="foot-cam-row">
+              <button type="button" class="btn btn-ghost btn-sm" id="aiRetake">📷 Foto Ulang</button>
+              <button type="button" class="btn ${matchedItem ? 'btn-ghost' : 'btn-amber-grad'} btn-sm" id="aiGoFinding">➕ Tak Terdaftar</button>
+            </div>
+          </div>
+        `,
+        onMount: (root) => {
+          const prefill = {
+            photo1: photoObj,
+            noOrder: (aiData && aiData.no_order) || '',
+            customer: (aiData && aiData.customer) || '',
+            fNama: (aiData && aiData.nama_barang) || '',
+            fBrand: (aiData && aiData.brand) || 'Parfarome',
+            fBatch: (aiData && aiData.batch_no) || '',
+            catatan: (aiData && aiData.catatan) || '',
+            mode: (aiData && aiData.qty_botol && aiData.ukuran_ml) ? 'KARTON_SEGEL' : undefined,
+            isiPerKarton: (aiData && aiData.qty_botol) || undefined,
+            isiPerBotolKg: (aiData && aiData.ukuran_ml) ? (aiData.ukuran_ml / 1000) : undefined
+          };
+          const gm = root.querySelector('#aiGoMatched');
+          if (gm && matchedItem) gm.onclick = () => { closeModal(); openCountSheet(matchedItem, false, prefill); };
+          root.querySelector('#aiRetake').onclick = () => { closeModal(); triggerQuickLabelScan(); };
+          root.querySelector('#aiGoFinding').onclick = () => { closeModal(); openCountSheet({ satuan: 'kg', nama_barang: '' }, true, prefill); };
+        }
+      });
+    }
+
+    function triggerQuickLabelScan() {
+      const inp = document.getElementById('globalLabelInp');
+      if (!inp) return;
+      inp.value = '';
+      inp.onchange = async () => {
+        const f = inp.files && inp.files[0];
+        if (!f) return;
+        const ticketNo = formatSticker(state.session.sticker_prefix || CONFIG.STICKER_PREFIX, getNextSeq());
+        toast('📷 Membaca label otomatis...', '', 3000);
+        try {
+          const photoObj = await processPhotoFile(f, {
+            ticket: ticketNo, label: 'LABEL FISIK', itemName: 'SCAN LABEL AI',
+            qtyText: 'Auto-read', actor: state.session.nama, time: nowWib()
+          });
+          const ai = await callApi('apiReadLabel', [state.session.token, photoObj.dataUrl]);
+          if (ai && ai.ok && ai.data) {
+            const matched = matchAiToItem(ai.data);
+            openAiResultSheet(ai.data, photoObj, matched, !!ai.simulated);
+          } else {
+            toast((ai && ai.error) || 'Label belum terbaca — coba foto lebih dekat atau catat manual.', 'warn', 3800);
+            openCountSheet({ satuan: 'kg', nama_barang: '' }, true, { photo1: photoObj });
+          }
+        } catch (e) {
+          toast('Gagal membaca label: ' + e.message, 'err', 3500);
+        }
+      };
+      inp.click();
+    }
+
+    /* =========================================================================
+       FORM INPUT 3-MODE (TIMBANG 1 / BANYAK BOTOL / 1 KARTON UTUH)
+       ========================================================================= */
+    function openCountSheet(item, isFinding, prefill) {
+      prefill = prefill || {};
+      const isKg = isFinding || String(item.satuan || '').toLowerCase() === 'kg';
+      const nextSeq = getNextSeq();
+      const ticketNo = formatSticker(state.session.sticker_prefix || CONFIG.STICKER_PREFIX, nextSeq);
+      const isOut = !isFinding && item.status_produksi === 'OUTSTANDING';
+      const isQc = !isFinding && item.status_produksi === 'QC_PENDING';
+
+      let fState = {
+        mode: prefill.mode || (isKg ? 'TIMBANG_LANGSUNG' : 'QTY_SATUAN'),
+        kotorRaw: prefill.kotorRaw || '',
+        tareCode: prefill.tareCode || 'ZERO',
+        tareManualKg: prefill.tareManualKg || 0,
+        jmlBotol: prefill.jmlBotol || 1,
+        jmlKarton: prefill.jmlKarton || 1,
+        isiPerKarton: prefill.isiPerKarton || 50,
+        isiPerBotolKg: prefill.isiPerBotolKg || CONFIG.DEFAULT_BOTTLE_KG,
+        qtySatuan: prefill.qtySatuan || '',
+        noOrder: prefill.noOrder || '',
+        customer: prefill.customer || '',
+        reason: prefill.reason || '',
+        kondisi: prefill.kondisi || 'Baik',
+        catatan: prefill.catatan || '',
+        photo1: prefill.photo1 || null,
+        photo2: prefill.photo2 || null,
+        confirmOut: false,
+        guardPassed: false,
+        // finding-only
+        fBrand: prefill.fBrand || 'Parfarome',
+        fNama: prefill.fNama || '',
+        fBatch: prefill.fBatch || ''
+      };
+      const persistDraft = () => {
+        saveDraft({
+          isFinding: !!isFinding,
+          item_id: isFinding ? '' : item.item_id,
+          item_name: isFinding ? (fState.fNama || 'Temuan Fisik') : item.nama_barang,
+          saved_at: nowWib(),
+          mode: fState.mode, kotorRaw: fState.kotorRaw, tareCode: fState.tareCode,
+          tareManualKg: fState.tareManualKg, jmlBotol: fState.jmlBotol,
+          jmlKarton: fState.jmlKarton, isiPerKarton: fState.isiPerKarton,
+          isiPerBotolKg: fState.isiPerBotolKg, qtySatuan: fState.qtySatuan,
+          noOrder: fState.noOrder, customer: fState.customer, reason: fState.reason,
+          kondisi: fState.kondisi, catatan: fState.catatan,
+          fBrand: fState.fBrand, fNama: fState.fNama, fBatch: fState.fBatch
+        });
+      };
+
+      const getSelectedTare = () => {
+        if (fState.tareCode === 'ZERO') return { kode: 'ZERO', nama: 'Sudah Nol (0)', kg: 0 };
+        if (fState.tareCode === 'MANUAL') return { kode: 'MANUAL', nama: 'Manual', kg: Number(fState.tareManualKg || 0) };
+        const t = state.tares.find((x) => x.kode === fState.tareCode);
+        return t ? { kode: t.kode, nama: `${t.kode} · ${t.ukuran}`, kg: Number(t.berat_kg || 0) } : { kode: 'ZERO', nama: 'Sudah Nol (0)', kg: 0 };
+      };
+
+      const computeResult = () => {
+        if (!isKg) {
+          const q = parseNum(fState.qtySatuan);
+          return { ok: Number.isFinite(q) && q >= 0, netto: Number.isFinite(q) ? q : 0, math: `${item.satuan || 'pcs'} fisik`, tareTotal: 0, kotor: 0 };
+        }
+        if (fState.mode === 'KARTON_SEGEL') {
+          const jK = Math.max(1, parseInt(fState.jmlKarton || 1, 10) || 1);
+          const isi = Math.max(1, parseInt(fState.isiPerKarton || 1, 10) || 1);
+          const perBtl = parseNum(fState.isiPerBotolKg);
+          const ok = Number.isFinite(perBtl) && perBtl > 0;
+          const netto = ok ? Math.round(jK * isi * perBtl * 10000) / 10000 : 0;
+          return { ok, netto, math: `${jK} karton × ${isi} btl × ${fmtKg(perBtl || 0, 3)} kg`, tareTotal: 0, kotor: 0, jmlWadah: jK * isi };
+        }
+        const k = parseNum(fState.kotorRaw);
+        const tObj = getSelectedTare();
+        const jB = fState.mode === 'MULTI_BOTOL_TARE' ? Math.max(1, parseInt(fState.jmlBotol || 1, 10) || 1) : 1;
+        const tareTotal = Math.round(tObj.kg * jB * 10000) / 10000;
+        const ok = Number.isFinite(k) && k >= 0 && (k - tareTotal) >= 0;
+        const netto = Number.isFinite(k) ? Math.round((k - tareTotal) * 10000) / 10000 : 0;
+        const math = fState.mode === 'MULTI_BOTOL_TARE'
+          ? `Berat ${Number.isFinite(k) ? fmtKg(k) : '-'} − (${jB} × ${fmtKg(tObj.kg)} = ${fmtKg(tareTotal)})`
+          : `Berat ${Number.isFinite(k) ? fmtKg(k) : '-'} − Wadah ${fmtKg(tareTotal)}`;
+        return { ok, netto, math, tareTotal, kotor: Number.isFinite(k) ? k : 0, jmlWadah: jB };
+      };
+
+      const renderBody = () => {
+        const res = computeResult();
+        const tareOpts = state.tares;
+        const tareSection = (isKg && fState.mode !== 'KARTON_SEGEL') ? `
+          <div class="field">
+            <label>${fState.mode === 'MULTI_BOTOL_TARE' ? 'Pilih Jenis 1 Botol Kosong' : 'Berat Wadah / Botol Kosong'}</label>
+            <div class="tare-grid">
+              <button type="button" class="tare-btn ${fState.tareCode === 'ZERO' ? 'active' : ''}" data-tare="ZERO">
+                <div><div class="tb-name">Sudah Nol</div><div class="tiny">Sudah di-tare di timbangan</div></div>
+                <span class="tb-g">0 g</span>
+              </button>
+              ${tareOpts.map((t) => `
+                <button type="button" class="tare-btn ${fState.tareCode === t.kode ? 'active' : ''}" data-tare="${esc(t.kode)}">
+                  <div><div class="tb-name">${esc(t.kode)}</div><div class="tiny">${esc(t.ukuran)}</div></div>
+                  <span class="tb-g">${esc(t.label_gram || fmtKg(t.berat_kg))}</span>
+                </button>
+              `).join('')}
+              <button type="button" class="tare-btn ${fState.tareCode === 'MANUAL' ? 'active' : ''}" data-tare="MANUAL">
+                <div><div class="tb-name">Ketik Manual</div><div class="tiny">Wadah khusus</div></div>
+                <span class="tb-g">kg</span>
+              </button>
+            </div>
+            ${fState.tareCode === 'MANUAL' ? `<input class="input" id="fTareManual" inputmode="decimal" placeholder="Contoh: 0,042" value="${esc(fState.tareManualKg || '')}" />` : ''}
+          </div>
+        ` : '';
+
+        return `
+          <div class="row-between">
+            <span class="sticker-badge mono">🏷️ ${esc(ticketNo)}</span>
+            ${isFinding ? `<span class="tag info">Temuan Fisik</span>` : `<span class="tag teal">${esc(item.batch_no || '-')}</span>`}
+          </div>
+
+          ${isOut ? `
+            <div class="alert warn">
+              <span style="font-size:19px;">⚠️</span>
+              <div class="col">
+                <strong>Perhatian: Batch Belum Produksi (OUTSTANDING)!</strong>
+                <span>Di Spherus batch ini tercatat masih di pabrik. Cek ulang nomor batch di label fisik sebelum menyimpan.</span>
+                <label class="row" style="font-weight:800; margin-top:2px; color:#78350F;">
+                  <input type="checkbox" id="fConfirmOut" ${fState.confirmOut ? 'checked' : ''} style="width:18px;height:18px;" />
+                  Saya yakin label fisik cocok dengan batch ini
+                </label>
+              </div>
+            </div>
+          ` : ''}
+          ${isQc ? `<div class="alert info"><span>🧪</span><div>Batch ini berstatus <strong>QC Pending</strong>. Pastikan label fisik sesuai.</div></div>` : ''}
+
+          ${isFinding ? `
+            <div class="card col" style="background:#F0FAF7; border-color:#B7DDD5;">
+              <div class="tiny" style="color:var(--primary-dark); font-weight:700;">💡 Gunakan tombol oranye <strong>📷 Foto &amp; Baca Label</strong> di bawah untuk mengisi otomatis!</div>
+              <div class="field">
+                <label>Nama Barang di Label *</label>
+                <input class="input" id="fNama" placeholder="Contoh: TAYLOR LAUNDRY MT" value="${esc(fState.fNama)}" />
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label>Brand</label>
+                  <select class="select" id="fBrand">
+                    ${['Parfarome','Parfarome Exclusive','Sensa+','Sensarome','Multi+','Multiarome','Zaphir Premium','Zaphir Deluxe','Chemarome','Lainnya']
+                      .map((b) => `<option ${fState.fBrand === b ? 'selected' : ''}>${b}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Nomor Batch</label>
+                  <input class="input mono" id="fBatch" placeholder="BT-XXXXXX-XXXX" value="${esc(fState.fBatch)}" />
+                </div>
+              </div>
+            </div>
+          ` : ''}
+
+          ${isKg ? `
+            <div class="field">
+              <label>Pilih Cara Hitung (sesuai kondisi fisik)</label>
+              <div class="mode-grid">
+                <button type="button" class="mode-btn ${fState.mode === 'TIMBANG_LANGSUNG' ? 'active' : ''}" data-mode="TIMBANG_LANGSUNG">
+                  <span class="m-ico">⚖️</span>
+                  <span class="m-lbl">Timbang 1 Wadah</span>
+                  <span class="m-sub">Jerigen / Drum / 1 btl</span>
+                </button>
+                <button type="button" class="mode-btn ${fState.mode === 'MULTI_BOTOL_TARE' ? 'active' : ''}" data-mode="MULTI_BOTOL_TARE">
+                  <span class="m-ico">🧴</span>
+                  <span class="m-lbl">Banyak Botol</span>
+                  <span class="m-sub">Timbang bareng</span>
+                </button>
+                <button type="button" class="mode-btn ${fState.mode === 'KARTON_SEGEL' ? 'active' : ''}" data-mode="KARTON_SEGEL">
+                  <span class="m-ico">📦</span>
+                  <span class="m-lbl">1 Karton Utuh</span>
+                  <span class="m-sub">Segel penuh (2 foto)</span>
+                </button>
+              </div>
+            </div>
+          ` : ''}
+
+          ${!isKg ? `
+            <div class="field">
+              <label>Jumlah Fisik (${esc(item.satuan)})</label>
+              <div class="stepper">
+                <button type="button" id="qtyMinus">−</button>
+                <input class="input input-big" id="fQtySat" inputmode="numeric" placeholder="0" value="${esc(fState.qtySatuan)}" />
+                <button type="button" id="qtyPlus">+</button>
+              </div>
+            </div>
+          ` : ''}
+
+          ${isKg && fState.mode !== 'KARTON_SEGEL' ? `
+            <div class="field">
+              <label>Berat di Layar Timbangan (kg) — pakai koma atau titik</label>
+              <input class="input input-big mono" id="fKotor" inputmode="decimal" placeholder="5,310" value="${esc(fState.kotorRaw)}" />
+              <div class="tiny">⚠️ Jangan ketik gram! Contoh: 2500 gram = tulis <strong>2,500</strong></div>
+            </div>
+            ${fState.mode === 'MULTI_BOTOL_TARE' ? `
+              <div class="field">
+                <label>Jumlah Botol di Atas Timbangan</label>
+                <div class="stepper">
+                  <button type="button" id="botMinus">−</button>
+                  <input class="input input-big mono" id="fJmlBotol" inputmode="numeric" value="${esc(fState.jmlBotol)}" />
+                  <button type="button" id="botPlus">+</button>
+                </div>
+              </div>
+            ` : ''}
+            ${tareSection}
+          ` : ''}
+
+          ${isKg && fState.mode === 'KARTON_SEGEL' ? `
+            <div class="alert info"><span>📦</span><div>Khusus karton yang <strong>segelnya masih utuh</strong>. Berat kardus otomatis <strong>tidak dihitung</strong> & tidak di-double count ke tab Botol. <strong>Wajib 2 foto bukti!</strong></div></div>
+            <div class="grid-3">
+              <div class="field"><label>Jml Karton</label><input class="input mono" id="fJmlKarton" inputmode="numeric" value="${esc(fState.jmlKarton)}" /></div>
+              <div class="field"><label>Botol/Karton</label><input class="input mono" id="fIsiKarton" inputmode="numeric" value="${esc(fState.isiPerKarton)}" /></div>
+              <div class="field"><label>Isi/Botol (kg)</label><input class="input mono" id="fIsiBotol" inputmode="decimal" value="${esc(fState.isiPerBotolKg)}" /></div>
+            </div>
+            <div class="tiny">Default 100 ml = <strong>0,100 kg</strong> per botol (250 ml = 0,250 · 500 ml = 0,500 · 1 L = 1,000).</div>
+          ` : ''}
+
+          <div class="result-box ${!res.ok && (fState.kotorRaw || fState.qtySatuan) ? 'err' : ''}" id="liveResult">
+            <span class="rb-lbl">${isKg ? 'Isi Bersih (Netto)' : 'Total Fisik'}</span>
+            <span class="rb-val mono">${isKg ? fmtKg(res.netto, 3) + ' kg' : (Number.isFinite(parseNum(fState.qtySatuan)) ? parseNum(fState.qtySatuan).toLocaleString('id-ID') : '0') + ' ' + esc(item.satuan)}</span>
+            <span class="rb-math">${esc(res.math)}</span>
+          </div>
+
+          <div class="card col">
+            <strong>Data Pesanan di Label</strong>
+            <div class="grid-2">
+              <div class="field"><label>No. Order</label><input class="input" id="fNoOrder" placeholder="Mis. 19198" value="${esc(fState.noOrder)}" /></div>
+              <div class="field"><label>Customer</label><input class="input" id="fCustomer" placeholder="Nama customer" value="${esc(fState.customer)}" /></div>
+            </div>
+            <div class="tiny">Jika tidak ada di label, pilih 1 alasan:</div>
+            <div class="scroll-row">
+              ${CONFIG.NO_ORDER_REASONS.map((r) => `
+                <button type="button" class="chip ${fState.reason === r ? 'active' : ''}" data-reason="${esc(r)}">${esc(r)}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card col">
+            <strong>Foto Bukti (otomatis dikasih cap Stiker QR)</strong>
+            <div class="photo-slot ${fState.photo1 ? 'filled' : ''}">
+              ${fState.photo1 ? `<img src="${fState.photo1.dataUrl}" alt="Foto 1" /><div class="tiny">Foto 1 siap (${fState.photo1.kb} KB)</div>` : `<div class="muted"><strong>Foto 1 (Wajib):</strong> ${fState.mode === 'KARTON_SEGEL' ? 'Label luar karton' : 'Label + layar timbangan'}</div>`}
+              <input type="file" accept="image/*" capture="environment" id="fPhoto1" class="hidden" />
+              <button type="button" class="btn ${fState.photo1 ? 'btn-soft' : 'btn-primary'} btn-sm" id="btnPhoto1">${fState.photo1 ? '🔄 Ganti Foto 1' : '📸 Ambil Foto 1'}</button>
+            </div>
+            ${fState.mode === 'KARTON_SEGEL' ? `
+              <div class="photo-slot ${fState.photo2 ? 'filled' : ''}">
+                ${fState.photo2 ? `<img src="${fState.photo2.dataUrl}" alt="Foto 2" /><div class="tiny">Foto 2 siap (${fState.photo2.kb} KB)</div>` : `<div class="muted"><strong>Foto 2 (Wajib):</strong> Tampak atas isi karton (spot-check penuh)</div>`}
+                <input type="file" accept="image/*" capture="environment" id="fPhoto2" class="hidden" />
+                <button type="button" class="btn ${fState.photo2 ? 'btn-soft' : 'btn-amber'} btn-sm" id="btnPhoto2">${fState.photo2 ? '🔄 Ganti Foto 2' : '📸 Ambil Foto Isi Karton'}</button>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Kondisi Fisik</label>
+              <select class="select" id="fKondisi">
+                ${['Baik','Segel Utuh','Terbuka / Terpakai','Label Pudar','Bocor / Rusak'].map((k) => `<option ${fState.kondisi === k ? 'selected' : ''}>${k}</option>`).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>Catatan (opsional)</label>
+              <input class="input" id="fCatatan" placeholder="Keterangan singkat" value="${esc(fState.catatan)}" />
+            </div>
+          </div>
+        `;
+      };
+
+      const mount = (root) => {
+        const body = root.querySelector('#sheetBody');
+        const updateLiveOnly = () => {
+          const res = computeResult();
+          const box = body.querySelector('#liveResult');
+          if (!box) return;
+          box.classList.toggle('err', !res.ok && !!(fState.kotorRaw || fState.qtySatuan));
+          box.querySelector('.rb-val').textContent = isKg
+            ? fmtKg(res.netto, 3) + ' kg'
+            : (Number.isFinite(parseNum(fState.qtySatuan)) ? parseNum(fState.qtySatuan).toLocaleString('id-ID') : '0') + ' ' + (item.satuan || 'pcs');
+          box.querySelector('.rb-math').textContent = res.math;
+        };
+        const rerender = () => {
+          const st = body.scrollTop;
+          body.innerHTML = renderBody();
+          body.scrollTop = st;
+          bind();
+        };
+        const bind = () => {
+          body.querySelectorAll('[data-mode]').forEach((b) => {
+            b.onclick = () => {
+              fState.mode = b.dataset.mode;
+              if (fState.mode === 'MULTI_BOTOL_TARE' && fState.tareCode === 'ZERO') fState.tareCode = 'AL-100';
+              rerender();
+            };
+          });
+          body.querySelectorAll('[data-tare]').forEach((b) => {
+            b.onclick = () => { fState.tareCode = b.dataset.tare; rerender(); };
+          });
+          body.querySelectorAll('[data-reason]').forEach((b) => {
+            b.onclick = () => { fState.reason = (fState.reason === b.dataset.reason ? '' : b.dataset.reason); rerender(); };
+          });
+          const bindInp = (sel, key, liveOnly) => {
+            const el = body.querySelector(sel);
+            if (!el) return;
+            el.oninput = () => { fState[key] = el.value; if (liveOnly) updateLiveOnly(); persistDraft(); };
+          };
+          bindInp('#fKotor', 'kotorRaw', true);
+          bindInp('#fTareManual', 'tareManualKg', true);
+          bindInp('#fQtySat', 'qtySatuan', true);
+          bindInp('#fJmlBotol', 'jmlBotol', true);
+          bindInp('#fJmlKarton', 'jmlKarton', true);
+          bindInp('#fIsiKarton', 'isiPerKarton', true);
+          bindInp('#fIsiBotol', 'isiPerBotolKg', true);
+          bindInp('#fNoOrder', 'noOrder', false);
+          bindInp('#fCustomer', 'customer', false);
+          bindInp('#fCatatan', 'catatan', false);
+          bindInp('#fNama', 'fNama', false);
+          bindInp('#fBatch', 'fBatch', false);
+          const fBrand = body.querySelector('#fBrand'); if (fBrand) fBrand.onchange = () => { fState.fBrand = fBrand.value; };
+          const fKon = body.querySelector('#fKondisi'); if (fKon) fKon.onchange = () => { fState.kondisi = fKon.value; };
+          const fOut = body.querySelector('#fConfirmOut'); if (fOut) fOut.onchange = () => { fState.confirmOut = fOut.checked; };
+
+          const step = (btnSel, key, minVal) => {
+            const el = body.querySelector(btnSel);
+            if (!el) return;
+            el.onclick = () => {
+              const cur = parseInt(fState[key] || 0, 10) || 0;
+              fState[key] = Math.max(minVal, cur + (btnSel.includes('Plus') ? 1 : -1));
+              rerender();
+            };
+          };
+          step('#botMinus', 'jmlBotol', 1); step('#botPlus', 'jmlBotol', 1);
+          step('#qtyMinus', 'qtySatuan', 0); step('#qtyPlus', 'qtySatuan', 0);
+
+          const bindPhoto = (btnSel, inpSel, key, label) => {
+            const btn = body.querySelector(btnSel);
+            const inp = body.querySelector(inpSel);
+            if (!btn || !inp) return;
+            btn.onclick = () => inp.click();
+            inp.onchange = async () => {
+              const f = inp.files && inp.files[0];
+              if (!f) return;
+              const r = computeResult();
+              try {
+                toast('Memproses foto...', '', 1200);
+                fState[key] = await processPhotoFile(f, {
+                  ticket: ticketNo,
+                  label,
+                  itemName: isFinding ? (fState.fNama || 'TEMUAN FISIK') : item.nama_barang,
+                  qtyText: isKg ? fmtKg(r.netto) + ' kg' : `${fState.qtySatuan || 0} ${item.satuan}`,
+                  actor: state.session.nama,
+                  time: nowWib()
+                });
+                rerender();
+                toast('Foto siap (' + fState[key].kb + ' KB)', 'ok');
+              } catch (e) { toast(e.message, 'err'); }
+            };
+          };
+          bindPhoto('#btnPhoto1', '#fPhoto1', 'photo1', fState.mode === 'KARTON_SEGEL' ? 'LABEL LUAR' : 'BUKTI FISIK');
+          bindPhoto('#btnPhoto2', '#fPhoto2', 'photo2', 'ISI KARTON');
+
+          // Sticky 1-hand bottom button: Foto & Baca Label sekaligus!
+          const footCam = root.querySelector('#footFotoBaca');
+          const footInp = root.querySelector('#footFotoInp');
+          if (footCam && footInp) {
+            footCam.onclick = () => footInp.click();
+            footInp.onchange = async () => {
+              const f = footInp.files && footInp.files[0];
+              if (!f) return;
+              const r = computeResult();
+              footCam.disabled = true; footCam.textContent = '⏳ Membaca...';
+              try {
+                fState.photo1 = await processPhotoFile(f, {
+                  ticket: ticketNo,
+                  label: fState.mode === 'KARTON_SEGEL' ? 'LABEL LUAR' : 'BUKTI FISIK',
+                  itemName: isFinding ? (fState.fNama || 'TEMUAN FISIK') : item.nama_barang,
+                  qtyText: isKg ? fmtKg(r.netto) + ' kg' : `${fState.qtySatuan || 0} ${item.satuan}`,
+                  actor: state.session.nama, time: nowWib()
+                });
+                const ai = await callApi('apiReadLabel', [state.session.token, fState.photo1.dataUrl]);
+                if (ai && ai.ok && ai.data) {
+                  const d = ai.data;
+                  if (isFinding && d.nama_barang) fState.fNama = d.nama_barang;
+                  if (isFinding && d.brand) fState.fBrand = d.brand;
+                  if (isFinding && d.batch_no) fState.fBatch = d.batch_no;
+                  if (d.no_order && !fState.noOrder) fState.noOrder = d.no_order;
+                  if (d.customer && !fState.customer) fState.customer = d.customer;
+                  if (d.qty_botol && d.ukuran_ml && isKg) {
+                    fState.mode = 'KARTON_SEGEL';
+                    fState.isiPerKarton = d.qty_botol;
+                    fState.isiPerBotolKg = d.ukuran_ml / 1000;
+                  }
+                  persistDraft();
+                  toast(ai.simulated ? 'Foto 1 siap (simulasi baca label OK)!' : 'Foto 1 siap & label terbaca!', 'ok');
+                } else {
+                  toast('Foto 1 tersimpan! ' + ((ai && ai.error) || 'Isi manual bila perlu.'), 'warn', 3200);
+                }
+                rerender();
+              } catch (e) { toast(e.message, 'err'); }
+              finally { footCam.disabled = false; footCam.textContent = '📷 Foto & Baca Label'; }
+            };
+          }
+          const footFocusOrder = root.querySelector('#footFocusOrder');
+          if (footFocusOrder) {
+            footFocusOrder.onclick = () => {
+              const ord = body.querySelector('#fNoOrder');
+              if (ord) { ord.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => ord.focus(), 200); }
+            };
+          }
+        };
+
+        const doSave = async () => {
+          const res = computeResult();
+          if (isOut && !fState.confirmOut) { toast('Centang konfirmasi batch Belum Produksi dulu.', 'warn'); return; }
+          if (isFinding && !fState.fNama.trim()) { toast('Nama Barang wajib diisi.', 'warn'); return; }
+          if (!res.ok) { toast(isKg ? 'Periksa berat kotor / wadah — isi bersih tidak boleh negatif!' : 'Jumlah fisik tidak valid.', 'err'); return; }
+          if (isKg && fState.mode !== 'KARTON_SEGEL' && res.kotor > CONFIG.GRAM_GUARD_KG && !fState.guardPassed) {
+            openGramGuard(res.kotor, (fixed) => {
+              fState.kotorRaw = String(fixed).replace('.', ',');
+              fState.guardPassed = true;
+              rerender();
+            }, () => {
+              fState.guardPassed = true;
+              doSave();
+            });
+            return;
+          }
+          if (!fState.noOrder.trim() && !fState.customer.trim() && !fState.reason) {
+            toast('Isi No. Order / Customer, atau pilih alasan kosong.', 'warn'); return;
+          }
+          if (!fState.photo1) { toast('Foto 1 wajib diambil sebagai bukti.', 'warn'); return; }
+          if (isKg && fState.mode === 'KARTON_SEGEL' && !fState.photo2) {
+            toast('Mode 1 Karton Utuh wajib Foto 2 (tampak atas isi karton).', 'warn'); return;
+          }
+
+          const noteParts = [];
+          if (fState.mode === 'KARTON_SEGEL') noteParts.push(`${fState.jmlKarton} ctn × ${fState.isiPerKarton} btl × ${fmtKg(parseNum(fState.isiPerBotolKg), 3)} kg`);
+          if (fState.mode === 'MULTI_BOTOL_TARE') noteParts.push(`${fState.jmlBotol} btl × ${getSelectedTare().kode}`);
+          if (fState.catatan.trim()) noteParts.push(fState.catatan.trim());
+
+          const tx = {
+            client_tx_id: uid('TX'),
+            type: isFinding ? 'FINDING_ADD' : 'COUNT_ADD',
+            client_at: nowWib(),
+            payload: {
+              ticket_no: ticketNo,
+              item_id: isFinding ? '' : item.item_id,
+              brand: isFinding ? fState.fBrand : item.brand_area,
+              nama_barang: isFinding ? fState.fNama.trim().toUpperCase() : item.nama_barang,
+              batch_no: isFinding ? (fState.fBatch.trim().toUpperCase() || 'TANPA-BATCH') : item.batch_no,
+              berat_kotor: res.kotor,
+              berat_tara: res.tareTotal,
+              qty_netto: res.netto,
+              kondisi: fState.kondisi,
+              catatan: noteParts.join(' · '),
+              no_order: fState.noOrder.trim().toUpperCase(),
+              customer: fState.customer.trim().toUpperCase(),
+              no_order_reason: fState.reason,
+              mode_input: fState.mode,
+              jml_wadah: res.jmlWadah || 1,
+              photo_base64: fState.photo1.dataUrl,
+              photo_kb: fState.photo1.kb,
+              photo2_base64: fState.photo2 ? fState.photo2.dataUrl : '',
+              photo2_kb: fState.photo2 ? fState.photo2.kb : ''
+            }
+          };
+
+          state.queue.push(tx);
+          saveQueue();
+          saveDraft(null);
+          bumpSeq(nextSeq);
+          closeModal();
+          toast(`Tersimpan! Stiker ${shortSticker(ticketNo)}`, 'ok');
+          await syncQueue(true);
+          render();
+        };
+
+        root.querySelector('#btnSaveCount').onclick = doSave;
+        bind();
+      };
+
+      openSheet({
+        title: isFinding ? 'Catat Barang Tak Terdaftar' : item.nama_barang,
+        subtitle: isFinding ? 'Temuan fisik di luar daftar aktif' : `${esc(item.brand_area)} · ${esc(item.kode_barang || '-')}`,
+        bodyHtml: renderBody(),
+        footHtml: `
+          <div class="col" style="width:100%; gap:7px;">
+            <input type="file" accept="image/*" capture="environment" id="footFotoInp" class="hidden" />
+            <div class="foot-cam-row">
+              <button type="button" class="btn btn-amber-grad btn-sm" id="footFotoBaca" style="min-height:46px;">📷 Foto &amp; Baca Label</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="footFocusOrder" style="min-height:46px;">🔄 Isi / Ganti Order</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="btnSaveCount">💾 Simpan &amp; Pakai Stiker ${esc(shortSticker(ticketNo))}</button>
+          </div>
+        `,
+        onMount: mount
+      });
+    }
+
+    /* =========================================================================
+       BARANG MASUK / KELUAR (CUT-OFF) MODAL
+       ========================================================================= */
+    function openCutOffSheet() {
+      openSheet({
+        title: 'Barang Masuk / Keluar (Cut-Off)',
+        subtitle: 'Catat terima barang / SJ kirim selama periode STO',
+        bodyHtml: `
+          <div class="field">
+            <label>Arah Pergerakan</label>
+            <select class="select" id="czArah">
+              <option value="MASUK">BARANG DITERIMA (Masuk Gudang)</option>
+              <option value="KELUAR">KIRIM / KELUAR (Surat Jalan)</option>
+            </select>
+          </div>
+          <div class="field"><label>No. SJ / Resi / Pesanan *</label><input class="input" id="czDok" placeholder="Mis. 2026/19198 atau SJ-001" /></div>
+          <div class="field"><label>ID Item / Nama Singkat *</label><input class="input" id="czItem" placeholder="Mis. NGW-OIL-0001 atau nama barang" /></div>
+          <div class="field"><label>Jumlah (kg / pcs) *</label><input class="input mono" id="czQty" inputmode="decimal" placeholder="Mis. 15,000" /></div>
+          <div class="field"><label>Catatan</label><textarea class="textarea" id="czCat" placeholder="Asal / tujuan / kondisi"></textarea></div>
+        `,
+        footHtml: `<button type="button" class="btn btn-primary btn-lg btn-block" id="czSave">Simpan Catatan Cut-Off</button>`,
+        onMount: (root) => {
+          root.querySelector('#czSave').onclick = async () => {
+            const dok = root.querySelector('#czDok').value.trim();
+            const it = root.querySelector('#czItem').value.trim();
+            const qty = parseNum(root.querySelector('#czQty').value);
+            if (!dok || !it || !Number.isFinite(qty) || qty <= 0) {
+              toast('Lengkapi No. SJ/Pesanan, item, dan jumlah valid.', 'warn'); return;
+            }
+            state.queue.push({
+              client_tx_id: uid('FRZ'),
+              type: 'FREEZE_ADD',
+              client_at: nowWib(),
+              payload: {
+                arah: root.querySelector('#czArah').value,
+                no_dokumen: dok, item_id: it, qty,
+                catatan: root.querySelector('#czCat').value.trim()
+              }
+            });
+            saveQueue(); closeModal();
+            toast('Mutasi cut-off tersimpan!', 'ok');
+            await syncQueue(true);
+            render();
+          };
+        }
+      });
+    }
+
+    /* =========================================================================
+       QR SCANNER (Lokal qr-scanner.umd.min.js — nol CDN!)
+       ========================================================================= */
+    function stopQrCam() {
+      if (state.qrScannerObj) {
+        try { state.qrScannerObj.stop(); state.qrScannerObj.destroy(); } catch (e) {}
+        state.qrScannerObj = null;
+      }
+      state.qrCamActive = false;
+    }
+    async function startQrCam() {
+      const video = document.getElementById('qrVideo');
+      if (!video || !window.QrScanner) {
+        toast('Kamera QR belum tersedia di perangkat ini — ketik 4 angka saja.', 'warn'); return;
+      }
+      stopQrCam();
+      try {
+        state.qrScannerObj = new window.QrScanner(video, (res) => {
+          const code = normalizeTicketFromScan(typeof res === 'string' ? res : res.data);
+          if (code) {
+            stopQrCam();
+            state.qrInput = code;
+            lookupQr(code);
+          }
+        }, { highlightScanRegion: false, preferredCamera: 'environment' });
+        await state.qrScannerObj.start();
+        state.qrCamActive = true;
+        const btn = document.getElementById('btnToggleCam');
+        if (btn) btn.textContent = '⏹ Matikan Kamera';
+      } catch (e) {
+        toast('Izin kamera ditolak / tidak tersedia. Ketik 4 angka stiker saja.', 'warn', 3500);
+      }
+    }
+    async function lookupQr(raw) {
+      const code = normalizeTicketFromScan(raw);
+      if (!code) { toast('Masukkan kode stiker atau 4 angka (mis. 0001).', 'warn'); return; }
+      state.qrInput = code;
+      state.qrLoading = true;
+      state.qrResult = null;
+      render();
+      try {
+        state.qrResult = await callApi('apiGetTicketDetail', [code, state.session ? state.session.token : '']);
+      } catch (e) {
+        state.qrResult = { ok: false, error: 'Gagal memeriksa stiker. Periksa koneksi.' };
+      } finally {
+        state.qrLoading = false;
+        render();
+      }
+    }
+
+    /* =========================================================================
+       RENDER SCREENS
+       ========================================================================= */
+    function renderLogin() {
+      const users = state.loginUsers;
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <div class="login-wrap">
+          <div class="login-hero">
+            <span class="ngw-pill">NGW · 2026</span>
+            <h1>STO RC Ngawi</h1>
+            <p>Stock Opname Chemarome Indonesia — cepat, ringan, dan aman dipakai tanpa sinyal stabil.</p>
+            ${state.simMode ? `<div style="margin-top:10px; font-size:12px; background:rgba(245,158,11,.22); border:1px solid rgba(251,191,36,.5); padding:6px 10px; border-radius:10px;">🧪 <strong>Mode Simulasi Aktif</strong> — memakai master real RC Ngawi 22 Des 2026</div>` : ''}
+          </div>
+          <div class="card col" style="gap:12px;">
+            <div class="field">
+              <label>Lokasi Gudang</label>
+              <input class="input" value="${esc(state.loginLoc)}" readonly style="background:#F1F5F9; font-weight:700;" />
+            </div>
+            <div class="field">
+              <label>Pilih Nama Petugas</label>
+              <select class="select" id="lgNama">
+                <option value="">— Ketuk untuk pilih nama —</option>
+                ${users.map((u) => {
+                  const rng = u.role === 'PENGHITUNG' ? ` (Stiker ${String(u.sticker_start).padStart(4,'0')}–${String(u.sticker_end).padStart(4,'0')})` : '';
+                  return `<option value="${esc(u.nama)}" ${state.loginName === u.nama ? 'selected' : ''}>${esc(u.nama)} · ${roleLabel(u.role)}${rng}</option>`;
+                }).join('')}
+              </select>
+            </div>
+            <div class="field">
+              <label>PIN (4 angka)</label>
+              <input class="input input-big mono" id="lgPin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" value="${esc(state.loginPin)}" />
+            </div>
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="btnLogin">Masuk Aplikasi</button>
+            ${state.simMode ? `<div class="tiny" style="text-align:center;">Demo cepat: <strong>DANANG</strong> PIN <strong>1001</strong> · <strong>Pemeriksa</strong> PIN <strong>2222</strong> · <strong>Hasbih</strong> PIN <strong>9999</strong></div>` : ''}
+          </div>
+          <div class="grid-2">
+            <button type="button" class="btn btn-ghost btn-block" id="btnGuestQr">📷 Cek Stiker QR</button>
+            <button type="button" class="btn btn-ghost btn-block" id="btnInstallLogin">📲 Pasang di HP</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('lgNama').onchange = (e) => { state.loginName = e.target.value; };
+      document.getElementById('lgPin').oninput = (e) => { state.loginPin = e.target.value; };
+      document.getElementById('btnInstallLogin').onclick = openInstallGuide;
+      document.getElementById('btnGuestQr').onclick = () => {
+        state.tab = 'qr';
+        state.session = null;
+        renderQrGuest();
+      };
+      const doLogin = async () => {
+        const nama = document.getElementById('lgNama').value;
+        const pin = document.getElementById('lgPin').value.trim();
+        if (!nama || !pin) { toast('Pilih nama & masukkan PIN dulu.', 'warn'); return; }
+        const btn = document.getElementById('btnLogin');
+        btn.disabled = true; btn.textContent = 'Memeriksa...';
+        try {
+          const res = await callApi('apiLogin', [state.loginLoc, nama, pin]);
+          if (res && res.ok && res.session) {
+            state.session = res.session;
+            saveSession();
+            await loadDashboard();
+            state.tab = (initialQr ? 'qr' : 'home');
+            toast('Selamat bertugas, ' + res.session.nama.split(' ')[0] + '!', 'ok');
+            render();
+            if (initialQr) lookupQr(initialQr);
+          } else {
+            toast((res && res.error) || 'Gagal masuk.', 'err');
+          }
+        } catch (e) {
+          toast('Gagal terhubung ke server.', 'err');
+        } finally {
+          btn.disabled = false; btn.textContent = 'Masuk Aplikasi';
+        }
+      };
+      document.getElementById('btnLogin').onclick = doLogin;
+      document.getElementById('lgPin').addEventListener('keydown', (e) => { if (e.key === 'Enter') doLogin(); });
+    }
+
+    function renderQrGuest() {
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <div class="app-shell" style="padding-bottom:24px;">
+          <div class="topbar">
+            <div class="brand-title">
+              <strong>Cek Stiker QR <span class="ngw-pill">NGW</span></strong>
+              <span class="brand-sub">Buka detail tanpa perlu login</span>
+            </div>
+            <button class="icon-btn" id="btnBackLogin">Masuk</button>
+          </div>
+          <div class="page">${qrViewHtml()}</div>
+        </div>
+      `;
+      document.getElementById('btnBackLogin').onclick = () => { stopQrCam(); renderLogin(); };
+      bindQrView();
+    }
+
+    function qrViewHtml() {
+      const r = state.qrResult;
+      return `
+        <div class="card col">
+          <strong>Pindai Kamera QR Stiker</strong>
+          <div class="qr-box">
+            <video id="qrVideo" playsinline muted></video>
+            ${state.qrCamActive ? `<div class="qr-frame"></div>` : `<div style="position:absolute;color:#CBD5E1;font-size:13px;text-align:center;padding:12px;">Tekan tombol di bawah untuk menyalakan kamera</div>`}
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="btnToggleCam">${state.qrCamActive ? '⏹ Matikan Kamera' : '📷 Mulai Kamera Scan QR'}</button>
+        </div>
+        <div class="card col">
+          <strong>Atau Ketik 4 Angka Stiker</strong>
+          <div class="row">
+            <input class="input mono" id="qrManualInp" placeholder="Contoh: 0001" value="${esc(state.qrInput)}" />
+            <button type="button" class="btn btn-amber" id="btnCheckQr">Cek</button>
+          </div>
+        </div>
+        ${state.qrLoading ? `<div class="card empty">⏳ Mencari data stiker...</div>` : ''}
+        ${r && r.ok && r.found ? `
+          <div class="card col">
+            <div class="row-between">
+              <span class="sticker-badge mono">${esc(r.ticket_no)}</span>
+              <span class="tag ${r.status === 'AKTIF' ? 'ok' : (r.status === 'BATAL' ? 'danger' : 'info')}">${esc(r.status)}</span>
+            </div>
+            <div style="font-size:17px; font-weight:900;">${esc(r.nama_barang)}</div>
+            <div class="card" style="background:#F0FAF7; border-color:#B7DDD5; padding:12px;">
+              <div class="tiny">Isi Bersih Tercatat</div>
+              <div style="font-size:26px; font-weight:900; color:var(--primary);" class="mono">${fmtQty(r.qty_netto, r.satuan)}</div>
+              <div class="tiny">Cara input: <strong>${esc(modeLabel(r.mode_input))}</strong></div>
+            </div>
+            <div>
+              <div class="kv"><span class="k">Batch</span><span class="v mono">${esc(r.batch_no || '-')}</span></div>
+              <div class="kv"><span class="k">Brand</span><span class="v">${esc(r.brand_area || '-')}</span></div>
+              <div class="kv"><span class="k">No. Order</span><span class="v">${esc(r.no_order || r.no_order_reason || '-')}</span></div>
+              <div class="kv"><span class="k">Customer</span><span class="v">${esc(r.customer || '-')}</span></div>
+              <div class="kv"><span class="k">Petugas</span><span class="v">${esc(r.helper || '-')}</span></div>
+              <div class="kv"><span class="k">Waktu STO</span><span class="v">${esc(r.tanggal_sto || '-')} ${esc(r.jam_sto || '')}</span></div>
+              ${r.catatan ? `<div class="kv"><span class="k">Catatan</span><span class="v">${esc(r.catatan)}</span></div>` : ''}
+            </div>
+            ${r.photo_data_url ? `<img src="${r.photo_data_url}" style="width:100%; border-radius:12px; border:1px solid var(--line);" alt="Foto Bukti 1" />` : ''}
+            ${r.photo2_data_url ? `<img src="${r.photo2_data_url}" style="width:100%; border-radius:12px; border:1px solid var(--line);" alt="Foto Isi Karton" />` : ''}
+          </div>
+        ` : (r && r.ok && !r.found ? `<div class="alert warn"><span>🔎</span><div>${esc(r.message || 'Stiker belum terisi.')}</div></div>` : '')}
+        ${r && !r.ok ? `<div class="alert danger"><span>⚠️</span><div>${esc(r.error || 'Gagal membaca stiker.')}</div></div>` : ''}
+      `;
+    }
+    function bindQrView() {
+      const btnCam = document.getElementById('btnToggleCam');
+      if (btnCam) btnCam.onclick = () => { if (state.qrCamActive) { stopQrCam(); render(); } else startQrCam(); };
+      const btnChk = document.getElementById('btnCheckQr');
+      const inp = document.getElementById('qrManualInp');
+      if (btnChk && inp) {
+        btnChk.onclick = () => { stopQrCam(); lookupQr(inp.value); };
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { stopQrCam(); lookupQr(inp.value); } });
+      }
+    }
+
+    function homeHtml() {
+      const cc = getCategoryCounts();
+      const filtered = getFilteredItems();
+      const oilReady = state.items.filter((x) => x.kategori_tab === 'OIL' && x.status_produksi !== 'OUTSTANDING');
+      const oilDone = oilReady.filter((x) => x.progress_state === 'SUDAH_DIHITUNG').length;
+      const pct = oilReady.length ? Math.round((oilDone / oilReady.length) * 100) : 0;
+      const nextCode = formatSticker(state.session.sticker_prefix || CONFIG.STICKER_PREFIX, getNextSeq());
+
+      const savedDraft = loadDraft();
+      return `
+        ${savedDraft ? `
+          <div class="card" style="background:#FFFBEB; border-color:#FCD34D; padding:11px 13px;">
+            <div class="row-between">
+              <div style="font-size:12.5px;"><strong>📝 Ada draf belum disimpan</strong><div class="tiny">${esc(savedDraft.item_name || '-')} (${esc(savedDraft.kotorRaw || savedDraft.qtySatuan || 'kosong')})</div></div>
+              <div class="row">
+                <button type="button" class="btn btn-amber btn-sm" id="btnRestoreDraft">Lanjut</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnDropDraft">✕</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+        <div class="card hero-card col">
+          <div class="row-between">
+            <div>
+              <div class="tiny">Progres Oil Siap Hitung</div>
+              <strong style="font-size:18px;">${oilDone} / ${oilReady.length} <span class="muted">(${pct}%)</span></strong>
+            </div>
+            <span class="sticker-badge mono">🏷️ ${shortSticker(nextCode)}</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+          <div class="row-between tiny">
+            <span>Stiker berikutnya: <strong class="mono">${esc(nextCode)}</strong></span>
+            <span>Blok ${String(state.session.sticker_start || 1).padStart(4,'0')}–${String(state.session.sticker_end || 300).padStart(4,'0')}</span>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <span class="search-ico">🔍</span>
+          <input id="searchInp" placeholder="Cari nama parfum, kode, atau batch..." value="${esc(state.search)}" />
+          ${`<button class="search-clr ${state.search ? '' : 'hidden'}" id="searchClr" type="button">✕</button>`}
+        </div>
+
+        <div class="scroll-row">
+          <button type="button" class="chip ${state.catTab === 'OIL' ? 'active' : ''}" data-cat="OIL">🛢️ Oil <span class="cnt">${cc.OIL}</span></button>
+          <button type="button" class="chip ${state.catTab === 'FINISH_GOOD' ? 'active' : ''}" data-cat="FINISH_GOOD">📦 Barang Jadi <span class="cnt">${cc.FINISH_GOOD}</span></button>
+          <button type="button" class="chip ${state.catTab === 'BOTOL_KEMASAN' ? 'active' : ''}" data-cat="BOTOL_KEMASAN">🧴 Botol & Kemasan <span class="cnt">${cc.BOTOL_KEMASAN}</span></button>
+          ${cc.TOOLKIT > 0 ? `<button type="button" class="chip ${state.catTab === 'TOOLKIT' ? 'active' : ''}" data-cat="TOOLKIT">🧰 Toolkit <span class="cnt">${cc.TOOLKIT}</span></button>` : ''}
+        </div>
+
+        <div class="scroll-row">
+          <button type="button" class="chip ${state.statusFilter === 'ALL' ? 'active' : ''}" data-st="ALL">Semua</button>
+          <button type="button" class="chip ${state.statusFilter === 'PENDING' ? 'active' : ''}" data-st="PENDING">Belum Dihitung</button>
+          <button type="button" class="chip ${state.statusFilter === 'DONE' ? 'active' : ''}" data-st="DONE">Sudah Dihitung</button>
+          <button type="button" class="chip ${state.statusFilter === 'RECOUNT' ? 'active' : ''}" data-st="RECOUNT">Hitung Ulang</button>
+          ${state.catTab === 'OIL' && cc.OIL_OUT > 0 ? `
+            <button type="button" class="chip amber ${state.showOutstanding ? 'active' : ''}" id="toggleOutBtn">
+              ${state.showOutstanding ? '🙈 Sembunyikan' : '👁️ Tampilkan'} Belum Produksi <span class="cnt">${cc.OIL_OUT}</span>
+            </button>
+          ` : ''}
+        </div>
+
+        <div class="col" style="gap:9px;" id="homeResultsArea">
+          ${renderHomeResults_(filtered, cc)}
+        </div>
+      `;
+    }
+    function renderHomeResults_(filtered, cc) {
+      return `
+        <div class="row-between tiny" style="padding:0 2px;">
+          <span>Menampilkan <strong>${Math.min(filtered.length, 60)}</strong> dari ${filtered.length} item</span>
+          ${state.catTab === 'OIL' && !state.showOutstanding && !state.search ? `<span>${cc.OIL_OUT} Belum Produksi disaring otomatis</span>` : ''}
+        </div>
+        ${filtered.slice(0, 60).map((it) => {
+          const isOut = it.status_produksi === 'OUTSTANDING';
+          const isQc = it.status_produksi === 'QC_PENDING';
+          const done = it.progress_state === 'SUDAH_DIHITUNG';
+          const rc = it.progress_state === 'PERLU_HITUNG_ULANG';
+          return `
+            <button type="button" class="item-card ${done ? 'done' : (rc ? 'recount' : (isOut ? 'outstanding' : ''))}" data-item="${esc(it.item_id)}">
+              <div class="row-between">
+                <span class="tag">${esc(it.brand_area || '-')}</span>
+                ${done ? `<span class="tag ok">✓ ${fmtQty(it.physical_total, it.satuan)}</span>` :
+                  (rc ? `<span class="tag danger">↻ Hitung Ulang</span>` :
+                  (isOut ? `<span class="tag warn">Belum Produksi (OUTSTANDING)</span>` :
+                  (isQc ? `<span class="tag info">QC Pending</span>` : `<span class="tag">Belum Dihitung</span>`)))}
+              </div>
+              <div class="item-name">${esc(it.nama_barang)}</div>
+              <div class="row wrap tiny">
+                <span class="mono" style="background:#F1F5F9;padding:2px 6px;border-radius:6px;color:#0F172A;font-weight:700;">${esc(it.batch_no || '-')}</span>
+                <span>${esc(it.kode_barang || '-')}</span>
+                <span>· Satuan: <strong>${esc(it.satuan)}</strong></span>
+              </div>
+            </button>
+          `;
+        }).join('')}
+        ${!filtered.length ? `<div class="card empty"><div class="e-ico">🔎</div>Tidak ada item yang cocok.<br><span class="tiny">Coba ketik sebagian nama, atau tekan tab <strong>Temuan</strong> jika barang belum terdaftar.</span></div>` : ''}
+      `;
+    }
+
+    function findingsHtml() {
+      const savedDraft = loadDraft();
+      return `
+        ${savedDraft ? `
+          <div class="card" style="background:#FFFBEB; border-color:#FCD34D; padding:11px 13px;">
+            <div class="row-between">
+              <div style="font-size:12.5px;"><strong>📝 Ada draf belum disimpan</strong><div class="tiny">${esc(savedDraft.item_name || '-')} (${esc(savedDraft.kotorRaw || savedDraft.qtySatuan || 'kosong')})</div></div>
+              <div class="row">
+                <button type="button" class="btn btn-amber btn-sm" id="btnRestoreDraft">Lanjut</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnDropDraft">✕</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+        <div class="card hero-card col">
+          <strong style="font-size:16px;">Barang Tak Terdaftar (Temuan Fisik)</strong>
+          <div class="muted">Gunakan jika menemukan oil/karton di rak yang <strong>tidak muncul</strong> di daftar pencarian tab Hitung.</div>
+          <button type="button" class="btn btn-primary btn-lg btn-block" id="btnAddFinding">+ Catat Barang Tak Terdaftar</button>
+        </div>
+        <div class="col" style="gap:9px;">
+          ${state.findings.map((f) => `
+            <div class="card col">
+              <div class="row-between">
+                <span class="sticker-badge mono">${esc(f.ticket_no)}</span>
+                <span class="tag ${f.status_verif === 'Terverifikasi' ? 'ok' : 'warn'}">${esc(f.status_verif || 'Menunggu Cek')}</span>
+              </div>
+              <div class="item-name">${esc(f.nama_barang)}</div>
+              <div class="row wrap tiny">
+                <span class="mono">${esc(f.batch_no)}</span>
+                <span>· ${esc(f.brand)}</span>
+                <span>· <strong>${fmtKg(f.qty_netto, 3)} kg</strong> (${esc(modeLabel(f.mode_input))})</span>
+              </div>
+              <div class="tiny">Order: ${esc(f.no_order || f.no_order_reason || '-')} · Oleh ${esc(f.created_by)}</div>
+            </div>
+          `).join('')}
+          ${!state.findings.length ? `<div class="card empty"><div class="e-ico">📭</div>Belum ada temuan fisik tercatat.</div>` : ''}
+        </div>
+      `;
+    }
+
+    function accountHtml() {
+      const si = state.storageInfo;
+      const pct = si ? si.pct : 0;
+      const warnMem = pct >= 80;
+      const myCount = state.items.reduce((s, it) => s + (it.entries || []).filter((e) => !e.is_deleted && e.created_by === state.session.nama).length, 0)
+        + state.findings.filter((f) => f.created_by === state.session.nama).length;
+      const savedDraft = loadDraft();
+      return `
+        ${savedDraft ? `
+          <div class="card" style="background:#FFFBEB; border-color:#FCD34D; padding:11px 13px;">
+            <div class="row-between">
+              <div style="font-size:12.5px;"><strong>📝 Ada draf belum disimpan</strong><div class="tiny">${esc(savedDraft.item_name || '-')} (${esc(savedDraft.kotorRaw || savedDraft.qtySatuan || 'kosong')})</div></div>
+              <div class="row">
+                <button type="button" class="btn btn-amber btn-sm" id="btnRestoreDraft">Lanjut</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnDropDraft">✕</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+        <div class="card hero-card col">
+          <div class="row-between">
+            <div>
+              <div class="tiny">${roleLabel(state.session.role)} · ${esc(state.session.lokasi)}</div>
+              <strong style="font-size:18px;">${esc(state.session.nama)}</strong>
+            </div>
+            <span class="ngw-pill">${esc(state.session.kode_stiker)}</span>
+          </div>
+          <div class="kv"><span class="k">Blok Stiker QR</span><span class="v mono">${String(state.session.sticker_start || 1).padStart(4,'0')} – ${String(state.session.sticker_end || 300).padStart(4,'0')}</span></div>
+          <div class="kv"><span class="k">Total Input Kamu</span><span class="v">${myCount} stiker</span></div>
+          <div class="kv"><span class="k">Antrean Offline di HP</span><span class="v">${state.queue.length} data</span></div>
+        </div>
+
+        ${si ? `
+          <div class="card col">
+            <div class="row-between"><strong>Memori Penyimpanan HP</strong><span class="tag ${warnMem ? 'danger' : 'ok'}">${pct}% terpakai</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, pct)}%; ${warnMem ? 'background:#DC2626;' : ''}"></div></div>
+            <div class="tiny">${warnMem ? '⚠️ Memori HP hampir penuh! Kirim data offline dulu & hapus file tidak penting.' : 'Kapasitas penyimpanan aman untuk antrean foto offline.'}</div>
+          </div>
+        ` : ''}
+
+        <div class="col" style="gap:9px;">
+          ${state.session.role !== 'PENGHITUNG' ? `<button type="button" class="btn btn-amber-grad btn-block" id="btnOpenRekonFromAcc">📊 Buka Rekap &amp; Selisih (Pengawas)</button>` : ''}
+          <button type="button" class="btn btn-primary btn-block" id="btnSyncNow" ${state.syncing ? 'disabled' : ''}>${state.syncing ? '⏳ Mengirim...' : `🔄 Kirim Data Offline (${state.queue.length})`}</button>
+          <button type="button" class="btn btn-soft btn-block" id="btnOpenCutOff">🚚 Barang Masuk / Keluar (Cut-Off)</button>
+          <button type="button" class="btn btn-ghost btn-block" id="btnOpenInstall">📲 Cara Pasang di Layar Utama</button>
+          <button type="button" class="btn btn-danger btn-block" id="btnLogout">Keluar Akun</button>
+        </div>
+      `;
+    }
+
+    function rekonHtml() {
+      const oilItems = state.items.filter((x) => x.kategori_tab === 'OIL');
+      const totalSph = oilItems.reduce((s, x) => s + Number(x.sys_a_qty || 0), 0);
+      const totalOccs = oilItems.reduce((s, x) => s + Number(x.sys_b_qty || 0), 0);
+      const totalPhys = oilItems.reduce((s, x) => s + Number(x.physical_total || 0), 0);
+      const kartonCount = state.items.reduce((s, x) => s + (x.entries || []).filter((e) => !e.is_deleted && e.mode_input === 'KARTON_SEGEL').length, 0);
+      const countedCount = oilItems.filter((x) => x.progress_state === 'SUDAH_DIHITUNG').length;
+      const list = oilItems.filter((x) => {
+        if (state.rekonFilter === 'KARTON') return (x.entries || []).some((e) => !e.is_deleted && e.mode_input === 'KARTON_SEGEL');
+        if (state.rekonFilter === 'OUT') return x.status_produksi === 'OUTSTANDING';
+        if (state.rekonFilter === 'VAR') return x.physical_total != null && Math.abs(x.physical_total - Number(x.sys_a_qty || 0)) > 0.01;
+        return x.physical_total != null;
+      });
+      return `
+        <div class="kpi-grid">
+          <div class="kpi"><span class="k-lbl">Spherus (Remain)</span><span class="k-val mono">${fmtKg(totalSph, 1)}</span><span class="k-sub">kg Oil master</span></div>
+          <div class="kpi"><span class="k-lbl">OCCS (WIP)</span><span class="k-val mono">${fmtKg(totalOccs, 1)}</span><span class="k-sub">kg aktif OCCS</span></div>
+          <div class="kpi"><span class="k-lbl">Fisik Tercatat</span><span class="k-val mono" style="color:var(--primary);">${fmtKg(totalPhys, 2)}</span><span class="k-sub">${countedCount}/${oilItems.length} SKU Oil</span></div>
+          <div class="kpi"><span class="k-lbl">Karton Segel</span><span class="k-val mono" style="color:#B45309;">${kartonCount}</span><span class="k-sub">Wajib spot-check</span></div>
+        </div>
+        <div class="scroll-row">
+          <button type="button" class="chip ${state.rekonFilter === 'ALL' ? 'active' : ''}" data-rf="ALL">Sudah Dihitung</button>
+          <button type="button" class="chip ${state.rekonFilter === 'VAR' ? 'active' : ''}" data-rf="VAR">Selisih &gt; 0,01 kg</button>
+          <button type="button" class="chip ${state.rekonFilter === 'KARTON' ? 'active' : ''}" data-rf="KARTON">Karton Segel</button>
+          <button type="button" class="chip amber ${state.rekonFilter === 'OUT' ? 'active' : ''}" data-rf="OUT">Belum Produksi</button>
+        </div>
+        <div class="col" style="gap:8px;">
+          ${list.slice(0, 40).map((it) => {
+            const diff = it.physical_total != null ? (it.physical_total - Number(it.sys_a_qty || 0)) : null;
+            return `
+              <div class="card col" style="padding:12px;">
+                <div class="row-between">
+                  <span class="mono tiny">${esc(it.batch_no)}</span>
+                  ${diff != null ? `<span class="tag ${Math.abs(diff) <= 0.01 ? 'ok' : 'danger'}">${diff >= 0 ? '+' : ''}${fmtKg(diff, 3)} kg</span>` : `<span class="tag warn">Belum ada fisik</span>`}
+                </div>
+                <div class="item-name">${esc(it.nama_barang)}</div>
+                <div class="grid-3 tiny">
+                  <div>Spherus: <strong>${fmtKg(it.sys_a_qty || 0, 2)}</strong></div>
+                  <div>OCCS: <strong>${fmtKg(it.sys_b_qty || 0, 2)}</strong></div>
+                  <div>Fisik: <strong>${it.physical_total != null ? fmtKg(it.physical_total, 2) : '-'}</strong></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+          ${!list.length ? `<div class="card empty">Belum ada data pada filter ini.</div>` : ''}
+        </div>
+        <div class="card col">
+          <strong>Catatan Barang Masuk / Keluar (Cut-Off)</strong>
+          <div class="tiny">${state.freeze.length} transaksi tercatat.</div>
+          <button type="button" class="btn btn-soft btn-sm" id="btnRekonCutOff">+ Tambah Catatan Cut-Off</button>
+        </div>
+      `;
+    }
+
+    function render() {
+      if (!state.session) {
+        if (state.tab === 'qr') renderQrGuest();
+        else renderLogin();
+        return;
+      }
+      const isGlobal = state.session.role !== 'PENGHITUNG';
+      let body = '';
+      if (state.tab === 'home') body = homeHtml();
+      else if (state.tab === 'findings') body = findingsHtml();
+      else if (state.tab === 'qr') body = qrViewHtml();
+      else if (state.tab === 'account') body = accountHtml();
+      else if (state.tab === 'rekon' && isGlobal) body = rekonHtml();
+      else body = homeHtml();
+
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <div class="app-shell">
+          <div class="topbar">
+            <div class="brand-title">
+              <strong>${esc(CONFIG.APP_TITLE)} <span class="ngw-pill">NGW</span></strong>
+              <span class="brand-sub">
+                <span class="dot ${!state.online ? 'offline' : (state.simMode ? 'sim' : '')}"></span>
+                ${!state.online ? 'Offline — simpan di HP' : (state.simMode ? 'Simulasi 22 Des' : 'Terhubung')} · ${esc(state.session.nama.split(' ')[0])}
+              </span>
+            </div>
+            <div class="top-actions">
+              ${state.queue.length ? `<button class="icon-btn warn" id="topSyncBtn">↑ ${state.queue.length}</button>` : ''}
+              ${isGlobal ? `<button class="icon-btn ${state.tab === 'rekon' ? 'warn' : ''}" id="topRekonBtn">📊 Rekap</button>` : `<button class="icon-btn" id="topQrBtn">📷 QR</button>`}
+            </div>
+          </div>
+          ${!state.online ? `<div class="strip-banner strip-off"><span>⚠️ Sinyal putus — data tetap aman tersimpan di HP</span></div>` :
+            (state.simMode ? `<div class="strip-banner strip-sim"><span>🧪 Mode Simulasi (data RC Ngawi 22 Des 2026)</span><span>Uji Alur</span></div>` : '')}
+          <div class="page">${body}</div>
+          <nav class="bottom-nav">
+            <button type="button" class="nav-btn ${state.tab === 'home' ? 'active' : ''}" data-nav="home"><span class="n-ico">📋</span>Hitung</button>
+            <button type="button" class="nav-btn ${state.tab === 'findings' ? 'active' : ''}" data-nav="findings"><span class="n-ico">➕</span>Temuan</button>
+            <button type="button" class="fab-nav-wrap" id="fabQuickLabel" aria-label="Baca Label">
+              <span class="fab-nav-circle">📷</span>
+              <span class="fab-nav-lbl">Baca Label</span>
+            </button>
+            <button type="button" class="nav-btn ${state.tab === 'qr' ? 'active' : ''}" data-nav="qr"><span class="n-ico">🔎</span>Cek QR</button>
+            <button type="button" class="nav-btn ${state.tab === 'account' ? 'active' : ''}" data-nav="account"><span class="n-ico">👤</span>Akun</button>
+          </nav>
+        </div>
+      `;
+
+      // Bind global nav
+      app.querySelectorAll('[data-nav]').forEach((b) => {
+        b.onclick = () => {
+          stopQrCam();
+          state.tab = b.dataset.nav;
+          if (state.tab === 'account') refreshStorageInfo();
+          render();
+        };
+      });
+      const topQr = document.getElementById('topQrBtn'); if (topQr) topQr.onclick = () => { stopQrCam(); state.tab = 'qr'; render(); };
+      const topRekon = document.getElementById('topRekonBtn'); if (topRekon) topRekon.onclick = () => { stopQrCam(); state.tab = 'rekon'; render(); };
+      const fabLabel = document.getElementById('fabQuickLabel'); if (fabLabel) fabLabel.onclick = triggerQuickLabelScan;
+      const topSync = document.getElementById('topSyncBtn'); if (topSync) topSync.onclick = () => syncQueue(false);
+
+      // Bind tab-specific
+      if (state.tab === 'home') {
+        const rd = document.getElementById('btnRestoreDraft');
+        if (rd) rd.onclick = () => {
+          const d = loadDraft();
+          if (!d) return;
+          if (d.isFinding) openCountSheet({ satuan: 'kg', nama_barang: '' }, true, d);
+          else {
+            const it = state.items.find((x) => x.item_id === d.item_id);
+            if (it) openCountSheet(it, false, d);
+          }
+        };
+        const dd = document.getElementById('btnDropDraft');
+        if (dd) dd.onclick = () => { saveDraft(null); render(); };
+        const bindItemButtons = (scope) => {
+          scope.querySelectorAll('[data-item]').forEach((b) => {
+            b.onclick = () => {
+              const it = state.items.find((x) => x.item_id === b.dataset.item);
+              if (it) openCountSheet(it, false);
+            };
+          });
+        };
+        const sInp = document.getElementById('searchInp');
+        if (sInp) {
+          sInp.oninput = (e) => {
+            state.search = e.target.value;
+            const clr = document.getElementById('searchClr');
+            if (clr) clr.classList.toggle('hidden', !state.search);
+            const area = document.getElementById('homeResultsArea');
+            if (area) {
+              area.innerHTML = renderHomeResults_(getFilteredItems(), getCategoryCounts());
+              bindItemButtons(area);
+            }
+          };
+        }
+        const sClr = document.getElementById('searchClr');
+        if (sClr) sClr.onclick = () => { state.search = ''; render(); };
+        app.querySelectorAll('[data-cat]').forEach((b) => { b.onclick = () => { state.catTab = b.dataset.cat; state.statusFilter = 'ALL'; render(); }; });
+        app.querySelectorAll('[data-st]').forEach((b) => { b.onclick = () => { state.statusFilter = b.dataset.st; render(); }; });
+        const tog = document.getElementById('toggleOutBtn');
+        if (tog) tog.onclick = () => { state.showOutstanding = !state.showOutstanding; render(); };
+        bindItemButtons(app);
+      } else if (state.tab === 'findings') {
+        document.getElementById('btnAddFinding').onclick = () => openCountSheet({ satuan: 'kg', nama_barang: '' }, true);
+      } else if (state.tab === 'qr') {
+        bindQrView();
+      } else if (state.tab === 'account') {
+        const rkBtn = document.getElementById('btnOpenRekonFromAcc');
+        if (rkBtn) rkBtn.onclick = () => { state.tab = 'rekon'; render(); };
+        document.getElementById('btnSyncNow').onclick = () => syncQueue(false);
+        document.getElementById('btnOpenCutOff').onclick = openCutOffSheet;
+        document.getElementById('btnOpenInstall').onclick = openInstallGuide;
+        document.getElementById('btnLogout').onclick = () => {
+          stopQrCam();
+          saveDraft(null);
+          state.session = null; saveSession();
+          state.tab = 'home';
+          renderLogin();
+        };
+      } else if (state.tab === 'rekon') {
+        app.querySelectorAll('[data-rf]').forEach((b) => { b.onclick = () => { state.rekonFilter = b.dataset.rf; render(); }; });
+        const rc = document.getElementById('btnRekonCutOff'); if (rc) rc.onclick = openCutOffSheet;
+      }
+    }
+
+    /* =========================================================================
+       BOOT
+       ========================================================================= */
+    async function boot() {
+      loadQueue();
+      try {
+        if ('serviceWorker' in navigator && !isGasIframe && location.protocol.startsWith('http')) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+      } catch (e) {}
+
+      window.addEventListener('online', () => { state.online = true; toast('Kembali online — menyinkronkan data...', 'ok'); syncQueue(true); render(); });
+      window.addEventListener('offline', () => { state.online = false; toast('Sinyal putus — mode offline aktif.', 'warn'); render(); });
+
+      try {
+        const meta = await callApi('apiGetLoginMeta', []);
+        if (meta && meta.ok) state.loginUsers = meta.users || [];
+      } catch (e) {}
+
+      try {
+        const saved = localStorage.getItem(CONFIG.STORAGE_KEYS.SESSION);
+        if (saved) {
+          state.session = JSON.parse(saved);
+          await loadDashboard();
+        }
+      } catch (e) { state.session = null; }
+
+      await refreshStorageInfo();
+      state.booting = false;
+      if (initialQr && !state.session) {
+        state.tab = 'qr';
+        renderQrGuest();
+        lookupQr(initialQr);
+      } else {
+        render();
+        if (initialQr && state.session) { state.tab = 'qr'; lookupQr(initialQr); }
+      }
+    }
+
+    boot();
+  })();
+  </script>
+</body>
+</html>
