@@ -1,10 +1,13 @@
-const CACHE_NAME = 'sto-ngawi-v3.1.1';
+const CACHE_NAME = 'sto-ngawi-v3.3.1';
 const CORE_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
+  '/fonts/Inter-Regular.woff2',
+  '/fonts/Inter-Bold.woff2',
+  '/fonts/JetBrainsMono.woff2',
   '/lib/fuse.basic.global.js',
   '/lib/qr-scanner.umd.min.js',
   '/lib/qr-scanner-worker.min.js'
@@ -28,9 +31,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.searchParams.has('qr')) {
-    e.respondWith(
-      fetch(req).catch(() => caches.match('/index.html'))
-    );
+    e.respondWith(fetch(req).catch(() => caches.match('/index.html')));
     return;
   }
   e.respondWith(
