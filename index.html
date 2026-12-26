@@ -173,6 +173,10 @@
     }
     .tg-btn .cnt { font-family: var(--font-mono); font-size: 11px; opacity: .75; }
     .tg-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(15,23,42,.08); }
+    @media (max-width: 440px) {
+      .tg-btn { flex-direction: column; gap: 1px; padding: 4px 2px; min-height: 44px; font-size: 11.5px; line-height: 1.15; }
+      .tg-btn .cnt { font-size: 10px; }
+    }
 
     /* Scroll Chips */
     .scroll-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 1px; }
@@ -526,6 +530,7 @@
       pendingUndo: null, // { tx, timer, seqPrev, seqNew }
       auditLog: [],
       catTab: 'OIL',
+      packingSubFilter: 'ALL',
       statusFilter: 'ALL',
       showOutstanding: false,
       search: '',
@@ -1014,12 +1019,22 @@
       });
     }
     function getCategoryCounts() {
-      const c = { OIL: 0, OIL_OUT: 0, FINISH_GOOD: 0, BOTOL_KEMASAN: 0, TOOLKIT: 0 };
+      const c = { OIL: 0, OIL_OUT: 0, FINISH_GOOD: 0, BOTOL_KEMASAN: 0, PACKING: 0, TOOLKIT: 0 };
       state.items.forEach((it) => {
         if (it.kategori_tab === 'OIL') { if (it.status_produksi === 'OUTSTANDING') c.OIL_OUT++; else c.OIL++; }
         else if (c[it.kategori_tab] != null) c[it.kategori_tab]++;
       });
       return c;
+    }
+    function getPackingSubCounts() {
+      const sub = {};
+      state.items.forEach((it) => {
+        if (it.kategori_tab === 'PACKING') {
+          const k = String(it.brand_area || 'Lainnya').trim() || 'Lainnya';
+          sub[k] = (sub[k] || 0) + 1;
+        }
+      });
+      return sub;
     }
     function getFilteredItems() {
       const q = state.search.trim();
@@ -1034,6 +1049,7 @@
       } else base = state.items;
       return base.filter((it) => {
         if (it.kategori_tab !== state.catTab) return false;
+        if (state.catTab === 'PACKING' && state.packingSubFilter !== 'ALL' && (String(it.brand_area || 'Lainnya').trim() || 'Lainnya') !== state.packingSubFilter) return false;
         if (state.catTab === 'OIL' && !state.showOutstanding && !q && it.status_produksi === 'OUTSTANDING') return false;
         if (state.statusFilter === 'PENDING' && it.progress_state !== 'BELUM_DIHITUNG') return false;
         if (state.statusFilter === 'DONE' && it.progress_state !== 'SUDAH_DIHITUNG') return false;
@@ -2284,10 +2300,21 @@
 
         <div class="toggle-group">
           <button type="button" class="tg-btn ${state.catTab === 'OIL' ? 'active' : ''}" data-cat="OIL">Oil <span class="cnt">${cc.OIL}</span></button>
-          <button type="button" class="tg-btn ${state.catTab === 'FINISH_GOOD' ? 'active' : ''}" data-cat="FINISH_GOOD">Barang Jadi <span class="cnt">${cc.FINISH_GOOD}</span></button>
+          <button type="button" class="tg-btn ${state.catTab === 'FINISH_GOOD' ? 'active' : ''}" data-cat="FINISH_GOOD">Brg Jadi <span class="cnt">${cc.FINISH_GOOD}</span></button>
           <button type="button" class="tg-btn ${state.catTab === 'BOTOL_KEMASAN' ? 'active' : ''}" data-cat="BOTOL_KEMASAN">Botol <span class="cnt">${cc.BOTOL_KEMASAN}</span></button>
+          ${cc.PACKING > 0 ? `<button type="button" class="tg-btn ${state.catTab === 'PACKING' ? 'active' : ''}" data-cat="PACKING">Packing <span class="cnt">${cc.PACKING}</span></button>` : ''}
           ${cc.TOOLKIT > 0 ? `<button type="button" class="tg-btn ${state.catTab === 'TOOLKIT' ? 'active' : ''}" data-cat="TOOLKIT">Toolkit <span class="cnt">${cc.TOOLKIT}</span></button>` : ''}
         </div>
+        ${state.catTab === 'PACKING' ? (() => {
+          const ps = getPackingSubCounts();
+          const pOrder = ['Kardus / Box', 'Label / Stiker', 'Lakban / Tape', 'Tutup & Inner', 'Plastik / Lainnya'];
+          const pKeys = pOrder.filter((k) => ps[k] > 0).concat(Object.keys(ps).filter((k) => !pOrder.includes(k)));
+          const shortLbl = (k) => k.split('/')[0].split('&')[0].trim();
+          return `<div class="scroll-row">
+            <button type="button" class="chip ${state.packingSubFilter === 'ALL' ? 'active' : ''}" data-psub="ALL">Semua (${cc.PACKING})</button>
+            ${pKeys.map((k) => `<button type="button" class="chip ${state.packingSubFilter === k ? 'active' : ''}" data-psub="${esc(k)}">${esc(shortLbl(k))} (${ps[k]})</button>`).join('')}
+          </div>`;
+        })() : ''}
 
         <div class="scroll-row">
           <button type="button" class="chip ${state.statusFilter === 'ALL' ? 'active' : ''}" data-st="ALL">Semua</button>
@@ -2457,7 +2484,8 @@
         const sInp = document.getElementById('searchInp');
         if (sInp) sInp.oninput = (e) => { state.search = e.target.value; const clr = document.getElementById('searchClr'); if (clr) clr.classList.toggle('hidden', !state.search); const area = document.getElementById('homeResultsArea'); if (area) { area.innerHTML = renderHomeResults_(getFilteredItems(), getCategoryCounts()); bindItems(area); } };
         const sClr = document.getElementById('searchClr'); if (sClr) sClr.onclick = () => { state.search = ''; render(); };
-        app.querySelectorAll('[data-cat]').forEach((b) => { b.onclick = () => { state.catTab = b.dataset.cat; state.statusFilter = 'ALL'; render(); }; });
+        app.querySelectorAll('[data-cat]').forEach((b) => { b.onclick = () => { state.catTab = b.dataset.cat; state.statusFilter = 'ALL'; state.packingSubFilter = 'ALL'; render(); }; });
+        app.querySelectorAll('[data-psub]').forEach((b) => { b.onclick = () => { state.packingSubFilter = b.dataset.psub; render(); }; });
         app.querySelectorAll('[data-st]').forEach((b) => { b.onclick = () => { state.statusFilter = b.dataset.st; render(); }; });
         const tg = document.getElementById('toggleOutBtn'); if (tg) tg.onclick = () => { state.showOutstanding = !state.showOutstanding; render(); };
         bindItems(app);
